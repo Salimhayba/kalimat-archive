@@ -2997,8 +2997,11 @@
   }
 
   // ================= Deep link (#id=xxx) =================
+  // نلتقط الـ hash الأصلي لحظة تحميل السكربت، قبل أي render — لأن render(reset) بتستبدل
+  // الرابط برابط حالة الفلاتر (من غير hash)، فلو قرينا location.hash بعدها هيكون ضاع
+  var INITIAL_HASH = location.hash;
   function handleHashDeepLink(){
-    var m = location.hash.match(/id=(\d+)/);
+    var m = (INITIAL_HASH || location.hash).match(/id=(\d+)/);
     if(!m) return;
     var id = parseInt(m[1], 10);
     // نحسب موضع العنصر داخل currentFiltered (نفس المصفوفة اللي بنقصّها فعليًا)، مش داخل SORTED الكاملة —

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salimhayba.github.io/kalimat-archive/sitemap.xml

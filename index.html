@@ -451,10 +451,24 @@
   }
   .overlay.show{ display:flex; }
   .modal{
-    background: var(--parchment-deep); border-radius: 6px 20px 6px 20px; padding: 26px 22px 20px;
-    max-width: 480px; width:100%; max-height: 76vh; overflow-y:auto;
+    background: var(--parchment-deep); border-radius: 6px 20px 6px 20px; padding: 0;
+    max-width: 480px; width:100%; max-height: 76vh; max-height: 76dvh;
+    display:flex; flex-direction:column; overflow:hidden;
     box-shadow: 0 20px 60px rgba(0,0,0,0.4); border: 1px solid var(--brass); position: relative;
   }
+  /* جسم نافذة القراءة يتمرّر وحده، وشريط الإجراءات ثابت أسفلها فلا يغطي آخر سطر (المرحلة الثانية – خطوة ٢) */
+  .modal-body{ overflow-y:auto; padding: 26px 22px 18px; }
+  .modal-actions{
+    display:flex; align-items:center; justify-content:space-between; gap:4px;
+    border-top: 1px solid var(--line); background: var(--parchment-deep); flex-shrink:0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .modal-act-btn{
+    font-family: var(--sans); font-size: 0.75rem; color: var(--brass-deep); background:none; border:none;
+    cursor:pointer; display:flex; align-items:center; gap:5px; padding:8px 10px; min-height:44px; border-radius:10px;
+  }
+  .modal-act-btn svg{ width:17px; height:17px; }
+  .modal-act-btn.fav-on{ color: var(--brass); font-weight:700; }
   .modal-close{
     position:absolute; top:12px; left:12px; width:28px; height:28px; border-radius:50%;
     background: rgba(42,30,20,0.08); border:none; display:flex; align-items:center; justify-content:center;
@@ -476,7 +490,7 @@
   }
   .modal-nav-btn{
     font-family: var(--sans); font-size: 0.75rem; color: var(--brass-deep); background:none; border:none;
-    cursor:pointer; display:flex; align-items:center; gap:4px; padding:6px;
+    cursor:pointer; display:flex; align-items:center; gap:4px; padding:8px 10px; min-height:44px; border-radius:10px;
   }
   .modal-nav-btn:disabled{ opacity:0.3; cursor:default; }
   .modal-nav-btn svg{ width:16px; height:16px; }
@@ -793,6 +807,7 @@
     <button class="modal-close" id="modalClose" aria-label="إغلاق">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
+    <div class="modal-body" id="modalBody">
     <div class="modal-label" id="modalLabel">كلمة اليوم</div>
     <div class="modal-media" id="modalMedia" style="display:none;"></div>
     <div class="modal-text" id="modalText"></div>
@@ -806,9 +821,18 @@
         مشاركة كصورة
       </button>
     </div>
-    <div class="modal-nav">
+    </div>
+    <div class="modal-actions">
       <button class="modal-nav-btn" id="modalPrevBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>السابق
+      </button>
+      <button class="modal-act-btn" id="modalShareBtn" aria-label="مشاركة رابط النص">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.7l7.6-4.4M8.2 13.3l7.6 4.4"/></svg>
+        مشاركة
+      </button>
+      <button class="modal-act-btn" id="modalFavBtn" aria-label="إضافة للمفضلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 17.3l-5.5 3 1.4-6-4.7-4 6.2-.5L12 4l2.6 5.8 6.2.5-4.7 4 1.4 6z"/></svg>
+        مفضلة
       </button>
       <button class="modal-nav-btn" id="modalNextBtn">التالي<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
     </div>
@@ -2664,6 +2688,9 @@
   var modalStars = document.getElementById('modalStars');
   var modalPrevBtn = document.getElementById('modalPrevBtn');
   var modalNextBtn = document.getElementById('modalNextBtn');
+  var modalShareBtn = document.getElementById('modalShareBtn');
+  var modalFavBtn = document.getElementById('modalFavBtn');
+  var modalBody = document.getElementById('modalBody');
   var readingList = []; // القائمة الحالية اللي بنتنقّل فيها (نتائج البحث الحالية، أو الأرشيف كله)
   var readingIndex = -1;
 
@@ -2699,6 +2726,10 @@
     modalAuthor.style.display = p.author ? 'block' : 'none';
     modalDate.textContent = 'أُضيف إلى الأرشيف: ' + formatDate(p.date);
     renderStars(p.id);
+    var isFavM = !!favorites[p.id];
+    modalFavBtn.classList.toggle('fav-on', isFavM);
+    modalFavBtn.querySelector('svg').setAttribute('fill', isFavM ? 'currentColor' : 'none');
+    modalBody.scrollTop = 0;
     modalPrevBtn.disabled = (idx <= 0);
     modalNextBtn.disabled = (idx >= readingList.length - 1);
     overlay.classList.add('show');
@@ -2729,6 +2760,22 @@
   });
   modalPrevBtn.addEventListener('click', function(){ showReadingItem(readingIndex - 1); });
   modalNextBtn.addEventListener('click', function(){ showReadingItem(readingIndex + 1); });
+  modalFavBtn.addEventListener('click', function(){
+    if(readingIndex < 0) return;
+    var p = readingList[readingIndex];
+    toggleFavorite(p.id);
+    var isFav = !!favorites[p.id];
+    modalFavBtn.classList.toggle('fav-on', isFav);
+    modalFavBtn.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+    refreshFavTabCount();
+  });
+  modalShareBtn.addEventListener('click', function(){
+    if(readingIndex < 0) return;
+    var p = readingList[readingIndex];
+    var url = location.href.split('#')[0] + '#id=' + p.id;
+    var shareText = p.text ? (p.text.length > 200 ? p.text.slice(0,200) + '…' : p.text) : '';
+    shareOrCopy({title:'كلمات أعجبتني', text:shareText, url:url}, url, 'تم نسخ رابط النص');
+  });
 
   // ================= مشاركة كصورة (Quote Card) =================
   function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight){

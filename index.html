@@ -213,6 +213,40 @@
   .more-menu-item.active svg{ color: var(--parchment); }
   #timelineBtn.active{ background: var(--brass); border-color: var(--brass); color: var(--parchment); }
 
+  /* لوحة الفلاتر (المرحلة الثانية – خطوة ١): على الكمبيوتر تذوب اللوحة في التخطيط كما هو، وعلى الهاتف تنطوي خلف زر «الفلاتر» */
+  .filters-toggle{
+    flex-shrink:0; height:42px; padding:0 12px; border-radius:12px;
+    border: 1px solid var(--brass); background: rgba(163,121,63,0.08); color: var(--brass-deep);
+    display:none; align-items:center; gap:7px; cursor:pointer;
+    font-family: var(--sans); font-size:0.85rem; font-weight:700;
+  }
+  .filters-toggle svg{ width:17px; height:17px; }
+  .filters-toggle .fcount{
+    min-width:18px; height:18px; padding:0 4px; border-radius:9px;
+    background: var(--brass); color: var(--parchment);
+    font-size:0.68rem; font-weight:700; display:none; align-items:center; justify-content:center;
+  }
+  .filters-toggle.has-active .fcount{ display:inline-flex; }
+  .filters-panel{ display:contents; }
+  .filters-panel-head{ display:none; }
+  @media (max-width: 720px){
+    .filters-toggle{ display:inline-flex; }
+    .filters-panel{ display:none; }
+    .filters-panel.open{ display:block; }
+    .controls.panel-open{ position:relative; }
+    .filters-panel-head{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 12px 4px 0;
+    }
+    .filters-panel-head .fp-title{ font-family: var(--serif); font-weight:700; font-size:0.95rem; color: var(--ink); }
+    .filters-panel-head .fp-close{
+      border:1px solid var(--line); background: rgba(255,252,244,0.4); color: var(--ink-soft);
+      border-radius:9px; padding:6px 12px; font-family: var(--sans); font-size:0.8rem; cursor:pointer;
+      min-height:36px;
+    }
+    body.dark .filters-panel-head .fp-close{ background: rgba(255,255,255,0.04); }
+  }
+
   .type-tabs{ display:flex; flex-wrap:wrap; gap:8px; padding: 12px 4px 2px; }
   .type-tab{
     flex:1 1 62px; text-align:center; font-family: var(--serif); font-size: 0.98rem; font-weight: 700;
@@ -662,6 +696,11 @@
       <button class="icon-btn" id="randomBtn" aria-label="كلمة عشوائية">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><circle cx="6.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="17.5" cy="17.5" r="0.8" fill="currentColor" stroke="none"/><path d="M10 14 L14 10"/></svg>
       </button>
+      <button class="filters-toggle" id="filtersToggle" aria-label="الفلاتر" aria-expanded="false" aria-controls="filtersPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M7 12h10M10 19h4"/></svg>
+        الفلاتر
+        <span class="fcount" id="filtersCount">٠</span>
+      </button>
       <div class="more-menu-wrap">
         <button class="icon-btn" id="moreMenuBtn" aria-label="المزيد من الأدوات" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
@@ -712,9 +751,16 @@
       <input type="file" id="importFile" accept=".json" multiple style="display:none;">
       <input type="file" id="importStateFile" accept=".json" style="display:none;">
     </div>
-    <div class="type-tabs" id="typeTabs"></div>
-    <div class="cat-rail" id="catRail"></div>
-    <div class="author-rail" id="authorRail" style="display:none;"></div>
+    <div class="filters-panel" id="filtersPanel">
+      <div class="filters-panel-head">
+        <span class="fp-title">الفلاتر</span>
+        <button class="fp-close" id="filtersClose">إغلاق ✕</button>
+      </div>
+      <div class="type-tabs" id="typeTabs"></div>
+      <div class="cat-rail" id="catRail"></div>
+      <div class="author-rail" id="authorRail" style="display:none;"></div>
+      <div class="year-rail" id="yearRail"></div>
+    </div>
 
     <div class="stats-line">
       <span id="statsText">—</span>
@@ -727,7 +773,6 @@
       </span>
     </div>
     <div class="active-filters" id="activeFilters"></div>
-    <div class="year-rail" id="yearRail"></div>
   </div>
 
   <div class="timeline-view" id="timelineView" style="display:none;"></div>
@@ -1213,6 +1258,10 @@
   var statsFiltered = document.getElementById('statsFiltered');
   var shareFilterBtn = document.getElementById('shareFilterBtn');
   var activeFilters = document.getElementById('activeFilters');
+  var controlsEl = document.querySelector('.controls');
+  var filtersPanel = document.getElementById('filtersPanel');
+  var filtersToggle = document.getElementById('filtersToggle');
+  var filtersCount = document.getElementById('filtersCount');
   var yearRail = document.getElementById('yearRail');
   var typeTabs = document.getElementById('typeTabs');
   var catRail = document.getElementById('catRail');
@@ -1432,6 +1481,7 @@
       var open = authorRail.style.display !== 'none';
       authorRail.style.display = open ? 'none' : 'flex';
       authorsToggleBtn.classList.toggle('active', !open);
+      if(!open && window.matchMedia('(max-width: 720px)').matches) setFiltersPanel(true);
     });
   }
 
@@ -2245,10 +2295,15 @@
       activeFilters.innerHTML = badges.map(function(b){
         return '<span class="active-filter-badge" data-clear="'+b.clear+'">'+escapeHtml(b.label)+'<span class="x">×</span></span>';
       }).join('');
+      var fcount = badges.filter(function(b){ return b.clear !== 'query'; }).length;
+      filtersCount.textContent = fcount.toLocaleString('ar');
+      filtersToggle.classList.toggle('has-active', fcount > 0);
     } else {
       statsFiltered.textContent = '';
       shareFilterBtn.style.display = 'none';
       activeFilters.innerHTML = '';
+      filtersCount.textContent = (0).toLocaleString('ar');
+      filtersToggle.classList.remove('has-active');
     }
     statsText.textContent = TOTAL.toLocaleString('ar') + ' نص منذ ٢٠١٢';
 
@@ -2776,6 +2831,17 @@
   backToTopBtn.addEventListener('click', function(){
     window.scrollTo({top:0, behavior:'smooth'});
   });
+
+  // لوحة الفلاتر على الهاتف: فتح/إغلاق من زر «الفلاتر» أو زر الإغلاق داخل اللوحة
+  function setFiltersPanel(open){
+    filtersPanel.classList.toggle('open', open);
+    controlsEl.classList.toggle('panel-open', open);
+    filtersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  filtersToggle.addEventListener('click', function(){
+    setFiltersPanel(!filtersPanel.classList.contains('open'));
+  });
+  document.getElementById('filtersClose').addEventListener('click', function(){ setFiltersPanel(false); });
 
   document.getElementById('randomBtn').addEventListener('click', function(){
     var pool = currentFiltered.length ? currentFiltered : SORTED;

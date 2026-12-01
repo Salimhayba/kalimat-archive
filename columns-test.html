@@ -701,6 +701,7 @@
         async src="//gc.zgo.at/count.js"></script>
 <style>
 @media (min-width: 1024px){
+  .app{ max-width: 1180px !important; }
   #feed{ display:grid !important; grid-template-columns: 1fr 1fr; gap:18px; align-items:start; }
   #feed > *{ min-width:0; }
   #feed > .span-all{ grid-column: 1 / -1; }
@@ -3254,10 +3255,8 @@
   function tag(){
     var feed = document.getElementById('feed'); if(!feed) return;
     Array.prototype.forEach.call(feed.children, function(el, i){
-      var t = el.querySelector('.card-text');
-      var longText = t && t.textContent.length > 700;
       var hasMedia = !!el.querySelector('.card-media');
-      el.classList.toggle('span-all', i === 0 || longText || hasMedia);
+      el.classList.toggle('span-all', i === 0 || hasMedia);
     });
   }
   var mo = new MutationObserver(function(){ tag(); });

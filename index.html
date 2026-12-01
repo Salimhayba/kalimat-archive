@@ -159,8 +159,9 @@
     content:""; display:block; width: 120px; height:1px; margin: 18px auto 0;
     background: linear-gradient(90deg, transparent, var(--brass), transparent);
   }
+  .theme-wrap{ position:absolute; top: 14px; left: 16px; display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .theme-state{ font-family: var(--sans); font-size: 0.6rem; color: var(--ink-soft); letter-spacing: 0.2px; }
   .theme-toggle{
-    position:absolute; top: 18px; left: 16px;
     width:36px; height:36px; border-radius:50%;
     border: 1px solid var(--line); background: rgba(255,255,255,0.06);
     color: var(--ink-soft); display:flex; align-items:center; justify-content:center;
@@ -245,6 +246,22 @@
       min-height:36px;
     }
     body.dark .filters-panel-head .fp-close{ background: rgba(255,255,255,0.04); }
+    /* خطوة ٤: أهداف لمس أوضح على الموبايل */
+    .btn-mini{ min-height:40px; padding:8px 7px; font-size:0.72rem; }
+    .btn-mini svg{ width:16px; height:16px; }
+    .footer-actions{ flex-wrap:wrap; justify-content:flex-end; row-gap:2px; }
+    .cat-chip, .author-chip, .year-chip{ min-height:38px; padding:9px 14px; }
+    .read-more-btn{ min-height:40px; padding:10px 4px; }
+    .modal-close{ width:40px; height:40px; top:10px; left:10px; }
+    .theme-toggle{ width:44px; height:44px; }
+    .icon-btn{ width:44px; height:44px; }
+    .filters-toggle{ height:44px; }
+    .filters-panel-head .fp-close{ min-height:40px; }
+    /* خطوة ٤: ترويسة أخف على الموبايل — مساحة أقل قبل أول نص */
+    header.colophon{ padding: 18px 16px 12px; }
+    .seal{ width:54px; height:54px; margin-bottom:8px; }
+    h1.title{ font-size:1.5rem; }
+    header.colophon::after{ margin-top:10px; }
   }
 
   .type-tabs{ display:flex; flex-wrap:wrap; gap:8px; padding: 12px 4px 2px; }
@@ -688,9 +705,12 @@
 <div class="app">
 
   <header class="colophon">
+    <div class="theme-wrap">
     <button class="theme-toggle" id="themeToggle" aria-label="الوضع الليلي">
       <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
     </button>
+    <span class="theme-state" id="themeState">فاتح</span>
+    </div>
     <div class="seal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
         <path d="M12 3 L14 9 L20 9 L15 13 L17 19 L12 15.5 L7 19 L9 13 L4 9 L10 9 Z"/>
@@ -1252,6 +1272,8 @@
     var icon = document.getElementById('themeIcon');
     var labels = {light:'الوضع الفاتح — اضغط للتبديل لوضع القراءة', sepia:'وضع القراءة — اضغط للتبديل للوضع الليلي', dark:'الوضع الليلي — اضغط للتبديل للوضع الفاتح'};
     document.getElementById('themeToggle').setAttribute('aria-label', labels[theme] || labels.light);
+    var stateNames = {light:'فاتح', sepia:'قراءة', dark:'ليلي'};
+    document.getElementById('themeState').textContent = stateNames[theme] || stateNames.light;
     if(theme === 'dark'){
       icon.innerHTML = '<path d="M21 12.4A9 9 0 1 1 11.6 3 7 7 0 0 0 21 12.4Z"/>';
     } else if(theme === 'sepia'){
@@ -1320,6 +1342,11 @@
   });
   document.addEventListener('click', function(e){
     if(moreMenu.style.display !== 'none' && !e.target.closest('.more-menu-wrap')) closeMoreMenu();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(moreMenu.style.display !== 'none') closeMoreMenu();
+    if(filtersPanel.classList.contains('open')) setFiltersPanel(false);
   });
 
   // زر «أُضيف حديثًا» داخل شريط تبويبات النوع نفسه (مدخل رئيسي بارز، بدل الاكتفاء بعنصر

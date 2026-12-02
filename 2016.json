@@ -1556,7 +1556,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 1185,
@@ -2487,7 +2488,8 @@
   "duplicate_group_id": 20,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 949
+  "duplicate_of": 949,
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 1260,
@@ -3212,7 +3214,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 1319,

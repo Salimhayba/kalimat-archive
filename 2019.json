@@ -812,7 +812,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "وطن وانتماء"
  },
  {
   "id": 2870,
@@ -860,7 +861,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2874,
@@ -1980,7 +1982,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2963,
@@ -2094,7 +2097,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2972,
@@ -2726,7 +2730,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 3022,
@@ -4144,7 +4149,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 3134,
@@ -4437,7 +4443,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 3157,
@@ -5660,7 +5667,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 3255,
@@ -6399,7 +6407,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 3314,
@@ -6426,7 +6435,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 3316,
@@ -6489,7 +6499,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 3321,
@@ -6642,7 +6653,8 @@
   ],
   "duplicate_group_id": 77,
   "duplicate_type": "text_repeat",
-  "is_duplicate_canonical": true
+  "is_duplicate_canonical": true,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 3333,
@@ -7075,7 +7087,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 3368,
@@ -7627,7 +7640,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 3412,
@@ -7689,7 +7703,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 3417,
@@ -7907,7 +7922,8 @@
    "#كلمات_أعجبتني"
   ],
   "author": "محمد البشير الإبراهيمي",
-  "author_status": "منسوب"
+  "author_status": "منسوب",
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 3434,
@@ -8513,7 +8529,8 @@
   "duplicate_group_id": 77,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 3332
+  "duplicate_of": 3332,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 3481,

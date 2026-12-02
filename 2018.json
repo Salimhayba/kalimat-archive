@@ -549,7 +549,8 @@
   "duplicate_group_id": 27,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 1485
+  "duplicate_of": 1485,
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2139,
@@ -1933,7 +1934,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2249,
@@ -2684,7 +2686,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2308,
@@ -4285,7 +4288,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2435,
@@ -5168,7 +5172,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2505,
@@ -5914,7 +5919,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2565,
@@ -6558,7 +6564,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2616,
@@ -7347,7 +7354,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2679,
@@ -7769,7 +7777,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2713,
@@ -8304,7 +8313,8 @@
   "duplicate_group_id": 58,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": true,
-  "author": "بندر مباركي"
+  "author": "بندر مباركي",
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2756,
@@ -8917,7 +8927,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2805,

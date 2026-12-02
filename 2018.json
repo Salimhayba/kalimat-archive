@@ -33,7 +33,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2098,
@@ -121,7 +122,8 @@
   ],
   "duplicate_group_id": 45,
   "duplicate_type": "text_repeat",
-  "is_duplicate_canonical": true
+  "is_duplicate_canonical": true,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2105,
@@ -133,7 +135,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2106,
@@ -171,7 +174,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2109,
@@ -256,7 +260,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2116,
@@ -440,7 +445,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2131,
@@ -514,7 +520,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2137,
@@ -688,7 +695,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2151,
@@ -925,7 +933,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "رثاء وفراق"
  },
  {
   "id": 2170,
@@ -998,7 +1007,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2176,
@@ -1196,7 +1206,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2192,
@@ -1804,7 +1815,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2240,
@@ -1816,7 +1828,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2241,
@@ -2384,7 +2397,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2286,
@@ -2449,7 +2463,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2291,
@@ -2491,7 +2506,8 @@
   "tags": [
    "#كلمات_أعجبتني"
   ],
-  "type_revised": "نثر"
+  "type_revised": "نثر",
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2294,
@@ -2602,7 +2618,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2303,
@@ -2628,7 +2645,8 @@
    "#كلمات_أعجبتني"
   ],
   "author": "حافظ إبراهيم",
-  "author_status": "منسوب"
+  "author_status": "منسوب",
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2305,
@@ -2640,7 +2658,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2306,
@@ -2705,7 +2724,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2311,
@@ -2890,7 +2910,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2326,
@@ -3038,7 +3059,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2338,
@@ -3053,7 +3075,8 @@
   ],
   "duplicate_group_id": 50,
   "duplicate_type": "text_repeat",
-  "is_duplicate_canonical": true
+  "is_duplicate_canonical": true,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2339,
@@ -3093,7 +3116,8 @@
   "duplicate_group_id": 49,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 2308
+  "duplicate_of": 2308,
+  "category_revised": "حكايا ومواقف"
  },
  {
   "id": 2342,
@@ -3388,7 +3412,8 @@
   ],
   "duplicate_group_id": 51,
   "duplicate_type": "text_repeat",
-  "is_duplicate_canonical": true
+  "is_duplicate_canonical": true,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2365,
@@ -3688,7 +3713,8 @@
   "duplicate_group_id": 51,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 2364
+  "duplicate_of": 2364,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2389,
@@ -3998,7 +4024,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "رثاء وفراق"
  },
  {
   "id": 2414,
@@ -4034,7 +4061,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2417,
@@ -4206,7 +4234,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2431,
@@ -4293,7 +4322,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2438,
@@ -4471,7 +4501,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2452,
@@ -4593,7 +4624,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2462,
@@ -4792,7 +4824,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2478,
@@ -4947,7 +4980,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2490,
@@ -4959,7 +4993,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2491,
@@ -5095,7 +5130,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2502,
@@ -5144,7 +5180,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2506,
@@ -5205,7 +5242,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2511,
@@ -5432,7 +5470,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2529,
@@ -5727,7 +5766,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2553,
@@ -5776,7 +5816,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2557,
@@ -6208,7 +6249,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2592,
@@ -6401,7 +6443,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2607,
@@ -6427,7 +6470,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2609,
@@ -6736,7 +6780,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2634,
@@ -6813,7 +6858,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2640,
@@ -6926,7 +6972,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2649,
@@ -6964,7 +7011,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2652,
@@ -7064,7 +7112,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2660,
@@ -7076,7 +7125,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2661,
@@ -7246,7 +7296,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2675,
@@ -7270,7 +7321,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2677,
@@ -7319,7 +7371,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2681,
@@ -7431,7 +7484,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2690,
@@ -7455,7 +7509,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2692,
@@ -7467,7 +7522,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2693,
@@ -7773,7 +7829,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2718,
@@ -8057,7 +8114,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2741,
@@ -8190,7 +8248,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2752,
@@ -8269,7 +8328,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2758,
@@ -8381,7 +8441,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 2767,
@@ -8419,7 +8480,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2770,
@@ -8555,7 +8617,8 @@
   "tags": [
    "#كلمات_أعجبتني",
    "#اليوم_العالمي_للغة_العربية"
-  ]
+  ],
+  "category_revised": "وطن وانتماء"
  },
  {
   "id": 2781,
@@ -8604,7 +8667,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2785,
@@ -8664,7 +8728,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2790,
@@ -8676,7 +8741,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2791,
@@ -8812,7 +8878,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 2802,
@@ -8824,7 +8891,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 2803,
@@ -8836,7 +8904,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 2804,

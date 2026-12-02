@@ -26,7 +26,8 @@
   "duplicate_group_id": 155,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 6965
+  "duplicate_of": 6965,
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 6986,
@@ -842,7 +843,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 7049,
@@ -1687,7 +1689,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 7114,
@@ -3297,7 +3300,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 7237,
@@ -3497,7 +3501,8 @@
   "tags": [
    "#كلمات_أعجبتني",
    "#رسائل_من_التابعين"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 7252,
@@ -9516,7 +9521,8 @@
   "tags": [
    "#كلمات_أعجبتني",
    "#يارب"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 7670,

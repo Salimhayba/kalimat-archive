@@ -147,7 +147,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 6280,
@@ -874,7 +875,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 6337,
@@ -910,7 +912,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 6340,
@@ -3338,7 +3341,8 @@
   "duplicate_group_id": 50,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 2338
+  "duplicate_of": 2338,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 6533,
@@ -3501,7 +3505,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 6546,
@@ -4650,7 +4655,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 6634,
@@ -6143,7 +6149,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 6750,
@@ -6373,7 +6380,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 6768,
@@ -6882,7 +6890,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "أخلاق وسلوك"
  },
  {
   "id": 6808,
@@ -8370,7 +8379,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 6925,
@@ -8382,7 +8392,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 6926,
@@ -8406,7 +8417,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 6928,

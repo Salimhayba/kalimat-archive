@@ -750,7 +750,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 4273,
@@ -2071,7 +2072,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4379,
@@ -2087,7 +2089,8 @@
   "duplicate_group_id": 45,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 2104
+  "duplicate_of": 2104,
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4380,
@@ -2177,7 +2180,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4387,
@@ -2695,7 +2699,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4428,
@@ -3747,7 +3752,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حب وغزل"
  },
  {
   "id": 4512,
@@ -3883,7 +3889,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 4523,
@@ -4101,7 +4108,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "حكايا ومواقف"
  },
  {
   "id": 4540,
@@ -5193,7 +5201,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4626,
@@ -5722,7 +5731,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4668,
@@ -6598,7 +6608,8 @@
   "duplicate_group_id": 107,
   "duplicate_type": "text_repeat",
   "is_duplicate_canonical": false,
-  "duplicate_of": 4608
+  "duplicate_of": 4608,
+  "category_revised": "حكمة وتأمل"
  },
  {
   "id": 4738,
@@ -6811,7 +6822,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4755,
@@ -6848,7 +6860,8 @@
   "category": "عام",
   "tags": [
    "#كلمات_أعجبتني"
-  ]
+  ],
+  "category_revised": "إيمانيات ودعاء"
  },
  {
   "id": 4758,

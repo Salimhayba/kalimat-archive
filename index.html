@@ -2396,6 +2396,15 @@
   // مشاركة برابط مع تأكيد مرئي دائمًا: لو تعذّرت المشاركة الأصلية أو رفضها
   // المتصفح، نرجع لنسخ الرابط + Toast — بدل ابتلاع الخطأ بصمت فلا يرى
   // المستخدم أي نتيجة (إلغاء المستخدم نفسه من نافذة المشاركة لا يُحتسب فشلًا)
+  // المواد التي لها صفحة ثابتة i/<id>.html — مشاركتها برابط الصفحة الثابتة
+  // (معاينة أغنى وتغذية للصفحات المفهرسة)، والباقي برابط #id= المعتاد
+  var STATIC_PAGE_IDS = {99:1,234:1,242:1,253:1,340:1,504:1,660:1,681:1,917:1,918:1,1497:1,1514:1,1551:1,1616:1,1667:1,1678:1,1794:1,1797:1,1811:1,1837:1,1862:1,1863:1,1864:1,1865:1,1873:1,2079:1,2089:1,2196:1,2374:1,2390:1,2550:1,2755:1,2873:1,2932:1,2979:1,2986:1,3019:1,3096:1,3332:1,3402:1,3422:1,3440:1,3442:1,3761:1,3780:1,3903:1,3907:1,3927:1,3943:1,4154:1,4197:1,4424:1,4426:1,4456:1,4483:1,4562:1,4614:1,4621:1,4779:1,4851:1,4865:1,4880:1,5080:1,5114:1,5157:1,5220:1,5302:1,5318:1,5330:1,5345:1,5665:1,5704:1,5787:1,5900:1,6017:1,6082:1,6096:1,6151:1,6162:1,6287:1,6318:1,6498:1,6512:1,6576:1,6586:1,6711:1,6728:1,6750:1,6784:1,6806:1,6826:1,6828:1,6829:1,6863:1,6907:1,7037:1,7087:1,7091:1,7163:1,7229:1,7233:1,7306:1,7401:1,7403:1,7410:1,7608:1,7726:1,7763:1,7788:1,7805:1,7825:1,7864:1,7865:1,7872:1,7916:1,7920:1,7924:1,7964:1,8015:1,8104:1,8131:1,8157:1,8184:1,8207:1,8233:1,8344:1};
+  function itemShareURL(id){
+    var base = location.href.split('#')[0].split('?')[0];
+    if(STATIC_PAGE_IDS[id]) return base + 'i/' + id + '.html';
+    return base + '#id=' + id;
+  }
+
   function shareOrCopy(shareData, copyUrl, toastMsg){
     var doCopy = function(){
       var done = function(){ showToast(toastMsg); };
@@ -2666,7 +2675,7 @@
     if(shareBtn){
       var id3 = parseInt(shareBtn.getAttribute('data-share'), 10);
       var post3 = ALL.find(function(p){ return p.id === id3; });
-      var url = location.href.split('#')[0] + '#id=' + id3;
+      var url = itemShareURL(id3);
       var shareText = post3 ? (post3.text.length > 200 ? post3.text.slice(0,200) + '…' : post3.text) : '';
       shareOrCopy({title:'كلمات أعجبتني', text:shareText, url:url}, url, 'تم نسخ رابط النص');
       return;
@@ -2805,7 +2814,7 @@
   modalShareBtn.addEventListener('click', function(){
     if(readingIndex < 0) return;
     var p = readingList[readingIndex];
-    var url = location.href.split('#')[0] + '#id=' + p.id;
+    var url = itemShareURL(p.id);
     var shareText = p.text ? (p.text.length > 200 ? p.text.slice(0,200) + '…' : p.text) : '';
     shareOrCopy({title:'كلمات أعجبتني', text:shareText, url:url}, url, 'تم نسخ رابط النص');
   });

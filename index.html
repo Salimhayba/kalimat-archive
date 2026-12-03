@@ -885,7 +885,7 @@
 </div>
 
 <footer class="app-footer">
-  <div class="footer-line">أرشيف أوفلاين · ٨٬٣٤٨ نص · © سالم عبدالواحد</div>
+  <div class="footer-line" id="footerLine">أرشيف أوفلاين · © سالم عبدالواحد</div>
   <div class="footer-fb"><a href="https://www.facebook.com/share/199PV9SEnb/?mibextid=wwXIfr" target="_blank" rel="noopener">الكتابة والمتابعة على فيسبوك</a></div>
 </footer>
 
@@ -912,6 +912,7 @@
     window.ARCHIVE_TYPE_COUNTS = meta.typeCounts;
     window.ARCHIVE_CATEGORY_COUNTS = meta.categoryCounts;
     window.ARCHIVE_TOTAL = meta.total;
+    var fl = document.getElementById('footerLine'); if(fl) fl.textContent = 'أرشيف أوفلاين · ' + meta.total.toLocaleString('ar') + ' مادة · © سالم عبدالواحد';
     window.ARCHIVE_LAST_UPDATE = meta.lastUpdate || null;
     window.ARCHIVE_LAST_UPDATE_COUNT = meta.lastUpdateCount || 0;
   }

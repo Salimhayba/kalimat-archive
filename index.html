@@ -252,7 +252,7 @@
     .footer-actions{ flex-wrap:wrap; justify-content:flex-end; row-gap:2px; }
     .cat-chip, .author-chip, .year-chip{ min-height:38px; padding:9px 14px; }
     .read-more-btn{ min-height:40px; padding:10px 4px; }
-    .modal-close{ width:40px; height:40px; top:10px; left:10px; }
+    .modal-close{ width:44px; height:44px; top:10px; left:10px; }
     .theme-toggle{ width:44px; height:44px; }
     .icon-btn{ width:44px; height:44px; }
     .filters-toggle{ height:44px; }
@@ -487,7 +487,7 @@
   .modal-act-btn svg{ width:17px; height:17px; }
   .modal-act-btn.fav-on{ color: var(--brass); font-weight:700; }
   .modal-close{
-    position:absolute; top:12px; left:12px; width:28px; height:28px; border-radius:50%;
+    position:absolute; top:12px; left:12px; width:44px; height:44px; border-radius:50%;
     background: rgba(42,30,20,0.08); border:none; display:flex; align-items:center; justify-content:center;
     cursor:pointer; color: var(--ink-soft);
   }
@@ -822,7 +822,7 @@
 
 </div>
 
-<div class="overlay" id="overlay">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="نافذة القراءة">
   <div class="modal">
     <button class="modal-close" id="modalClose" aria-label="إغلاق">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -2706,6 +2706,7 @@
   }
 
   var overlay = document.getElementById('overlay');
+  var lastReadingFocus = null;
   var modalMedia = document.getElementById('modalMedia');
   var modalShareImgBtn = document.getElementById('modalShareImgBtn');
   var modalText = document.getElementById('modalText');
@@ -2759,7 +2760,11 @@
     modalBody.scrollTop = 0;
     modalPrevBtn.disabled = (idx <= 0);
     modalNextBtn.disabled = (idx >= readingList.length - 1);
-    overlay.classList.add('show');
+    if(!overlay.classList.contains('show')){
+      lastReadingFocus = document.activeElement;
+      overlay.classList.add('show');
+      document.getElementById('modalClose').focus();
+    }
   }
 
   function openReadingMode(id, list){
@@ -2922,8 +2927,13 @@
     var p = pool[Math.floor(Math.random() * pool.length)];
     openReadingMode(p.id, pool);
   });
-  document.getElementById('modalClose').addEventListener('click', function(){ overlay.classList.remove('show'); });
-  overlay.addEventListener('click', function(e){ if(e.target === overlay) overlay.classList.remove('show'); });
+  function closeReading(){
+    overlay.classList.remove('show');
+    if(lastReadingFocus && document.contains(lastReadingFocus)) lastReadingFocus.focus();
+    lastReadingFocus = null;
+  }
+  document.getElementById('modalClose').addEventListener('click', closeReading);
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeReading(); });
   document.addEventListener('keydown', function(e){
     // عارض الصور له الأولوية: Esc يغلقه وحده دون إغلاق وضع القراءة خلفه
     if(isLightboxOpen()){
@@ -2931,7 +2941,15 @@
       return;
     }
     if(!overlay.classList.contains('show')) return;
-    if(e.key === 'Escape') overlay.classList.remove('show');
+    if(e.key === 'Escape') closeReading();
+    else if(e.key === 'Tab'){
+      var f = Array.prototype.filter.call(overlay.querySelectorAll('button:not([disabled])'), function(el){ return el.offsetParent !== null; });
+      if(f.length){
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    }
     else if(e.key === 'ArrowLeft') showReadingItem(readingIndex + 1); // RTL: يسار = التالي
     else if(e.key === 'ArrowRight') showReadingItem(readingIndex - 1);
   });
@@ -3206,7 +3224,7 @@
   // ================= مزامنة زرّي رجوع/تقدّم المتصفح مع الفلاتر =================
   // لما المستخدم يدوس "رجوع" بعد ما فلتر، لازم الفلاتر ترجع لحالتها السابقة مش تفضل عالقة على آخر حالة
   window.addEventListener('popstate', function(){
-    overlay.classList.remove('show'); // إغلاق وضع القراءة لو كان مفتوحًا وقت الرجوع
+    closeReading(); // إغلاق وضع القراءة لو كان مفتوحًا وقت الرجوع
     closeLightbox();
     timelineView.style.display = 'none';
     reviewPanel.style.display = 'none';

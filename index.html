@@ -1085,6 +1085,8 @@
 
   // ================= Arabic search normalization =================
   function normalizeChar(ch){
+    var di = '٠١٢٣٤٥٦٧٨٩'.indexOf(ch);
+    if(di !== -1) return String(di);
     if(/[إأآا]/.test(ch)) return 'ا';
     if(ch === 'ى') return 'ي';
     if(ch === 'ؤ') return 'و';
@@ -1444,7 +1446,7 @@
     var years = Object.keys(YEAR_COUNTS).sort(function(a,b){ return b-a; });
     var html = '<div class="year-chip'+(state.year==='all'?' active':'')+'" data-year="all">الكل · ' + TOTAL.toLocaleString('ar-EG') + '</div>';
     years.forEach(function(y){
-      html += '<div class="year-chip'+(state.year===y?' active':'')+'" data-year="'+y+'">'+ y +' · ' + YEAR_COUNTS[y].toLocaleString('ar-EG') + '</div>';
+      html += '<div class="year-chip'+(state.year===y?' active':'')+'" data-year="'+y+'">'+ toArDigits(y) +' · ' + YEAR_COUNTS[y].toLocaleString('ar-EG') + '</div>';
     });
     yearRail.innerHTML = html;
     if(yearRail.dataset.bound) return;
@@ -1583,7 +1585,7 @@
       var poetry = d.type['شعر']||0, prose = d.type['نثر']||0, image = d.type['صورة']||0;
       var topCat = Object.keys(d.cat).sort(function(a,b){ return d.cat[b]-d.cat[a]; })[0];
       html += '<div class="timeline-card" data-year="'+y+'">' +
-        '<span class="timeline-year">'+y+'</span><span class="timeline-count">'+d.count.toLocaleString('ar-EG')+' مادة</span>' +
+        '<span class="timeline-year">'+toArDigits(y)+'</span><span class="timeline-count">'+d.count.toLocaleString('ar-EG')+' مادة</span>' +
         '<div class="timeline-bar">' +
           (poetry ? '<span class="b-poetry" style="width:'+(poetry/d.count*100)+'%"></span>' : '') +
           (prose ? '<span class="b-prose" style="width:'+(prose/d.count*100)+'%"></span>' : '') +
@@ -1780,7 +1782,7 @@
       var cnt = YEAR_COUNTS[y];
       var pct = maxYearCount ? (cnt / maxYearCount * 100) : 0;
       html += '<div class="stats-bar-row" data-stat-year="'+y+'" style="cursor:pointer;">' +
-        '<span class="y">'+y+'</span>' +
+        '<span class="y">'+toArDigits(y)+'</span>' +
         '<span class="stats-bar-track"><span class="stats-bar-fill" style="width:'+pct+'%"></span></span>' +
         '<span class="v">'+cnt.toLocaleString('ar-EG')+'</span></div>';
     });
@@ -1846,7 +1848,7 @@
       '<p>وبنيته ببساطة، كصفحة واحدة خفيفة، بلا أطر عمل خارجية، لتظل الكلمات قريبة منك حتى بلا إنترنت بعد زيارتك الأولى، ويمكنك إضافته كاختصار على هاتفك أو حاسوبك؛ لأن ما يستحق أن يُحفظ، يستحق أن يبقى في متناولك.</p>' +
       '<p>ولعلّك تجد بين هذه الكلمات ما أعجبك أنت أيضًا.</p>' +
       '</div>' +
-      (ARCHIVE_LAST_UPDATE ? '<div class="about-updated">آخر تحديث: ' + formatDate(ARCHIVE_LAST_UPDATE) + (ARCHIVE_LAST_UPDATE_COUNT ? ' · أُضيفت فيه ' + ARCHIVE_LAST_UPDATE_COUNT.toLocaleString('ar-EG') + ' مادة جديدة' : '') + '</div>' : '') +
+      (ARCHIVE_LAST_UPDATE ? '<div class="about-updated">آخر تحديث: ' + formatDate(ARCHIVE_LAST_UPDATE) + (ARCHIVE_LAST_UPDATE_COUNT ? ' · ' + addedCountPhrase(ARCHIVE_LAST_UPDATE_COUNT) : '') + '</div>' : '') +
       '<div class="about-btn-row"><button class="timeline-back" id="aboutStartBtn">ابدأ التصفح ←</button></div>';
     aboutPanel.innerHTML = html;
     if(!aboutPanel.dataset.bound){
@@ -2243,6 +2245,17 @@
 
   var currentFiltered = [];
 
+  // أرقام عربية مشرقية لعرض السنوات (القيم الداخلية data-year تبقى كما هي)
+  function toArDigits(s){
+    return String(s).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+  }
+  // صياغة سليمة لعدد آخر دفعة مضافة في «عن الموقع»
+  function addedCountPhrase(n){
+    if(n === 1) return 'أُضيفت فيه مادة جديدة';
+    if(n === 2) return 'أُضيفت فيه مادتان جديدتان';
+    return 'أُضيفت فيه ' + n.toLocaleString('ar-EG') + ' مادة جديدة';
+  }
+
   function formatDate(iso){
     if(!iso) return '';
     var parts = iso.split('-');
@@ -2348,13 +2361,13 @@
     if(wotdSection) wotdSection.style.display = isHomeState ? 'block' : 'none';
     if(homeCategories) homeCategories.style.display = isHomeState ? 'block' : 'none';
     // صياغة أوضح لنتائج البحث/الفلاتر بدل "نتائج: X" المجرّدة
-    function arabicNounCount(n, singular, dual, plural){
+    function arabicNounCount(n, singular, dual, plural, oneWord, accForm){
       n = Math.abs(n);
       if(n === 0) return 'لا ' + plural;
-      if(n === 1) return singular + ' واحد';
+      if(n === 1) return singular + ' ' + (oneWord || 'واحد');
       if(n === 2) return dual;
       if(n >= 3 && n <= 10) return n.toLocaleString('ar-EG') + ' ' + plural;
-      return n.toLocaleString('ar-EG') + ' ' + singular + 'ًا';
+      return n.toLocaleString('ar-EG') + ' ' + (accForm || (singular + 'ًا'));
     }
     var hasActiveFilter = state.query || state.year !== 'all' || state.type !== 'all' || state.category !== 'all' || state.author !== 'all' || state.favOnly || state.hideDup || state.onThisDay;
     if(hasActiveFilter){
@@ -2367,7 +2380,7 @@
       if(state.favOnly) descParts.push('من المفضلة');
       if(state.onThisDay) descParts.push('في مثل هذا اليوم');
       var descSuffix = descParts.length ? (' ' + descParts.join(' · ')) : '';
-      statsFiltered.textContent = arabicNounCount(currentFiltered.length, 'مادة', 'مادتان', 'مواد') + descSuffix;
+      statsFiltered.textContent = arabicNounCount(currentFiltered.length, 'مادة', 'مادتان', 'مواد', 'واحدة', 'مادةً') + descSuffix;
       shareFilterBtn.style.display = 'inline-flex';
 
       // شارات الفلاتر النشطة القابلة للإلغاء الفردي

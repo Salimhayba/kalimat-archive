@@ -1271,9 +1271,9 @@
     document.body.classList.toggle('dark', theme === 'dark');
     document.body.classList.toggle('sepia', theme === 'sepia');
     var icon = document.getElementById('themeIcon');
-    var labels = {light:'الوضع الفاتح — اضغط للتبديل لوضع القراءة', sepia:'وضع القراءة — اضغط للتبديل للوضع الليلي', dark:'الوضع الليلي — اضغط للتبديل للوضع الفاتح'};
+    var labels = {light:'الوضع الفاتح — اضغط للتبديل للوضع الورقي', sepia:'الوضع الورقي — اضغط للتبديل للوضع الليلي', dark:'الوضع الليلي — اضغط للتبديل للوضع الفاتح'};
     document.getElementById('themeToggle').setAttribute('aria-label', labels[theme] || labels.light);
-    var stateNames = {light:'فاتح', sepia:'قراءة', dark:'ليلي'};
+    var stateNames = {light:'فاتح', sepia:'ورقي', dark:'ليلي'};
     document.getElementById('themeState').textContent = stateNames[theme] || stateNames.light;
     if(theme === 'dark'){
       icon.innerHTML = '<path d="M21 12.4A9 9 0 1 1 11.6 3 7 7 0 0 0 21 12.4Z"/>';

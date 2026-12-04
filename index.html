@@ -2163,7 +2163,7 @@
     wotdSection.innerHTML = '<div class="wotd-card">' +
       '<div class="wotd-label">✦ كلمة اليوم</div>' +
       '<div class="wotd-text">' + escapeHtml(p.text) + '</div>' +
-      '<div class="wotd-meta">' + (p.type_revised || p.type) + (p.author ? ' · ' + escapeHtml(p.author) : '') + (p.date ? ' · نُشرت في ' + p.date : '') + '</div>' +
+      '<div class="wotd-meta">' + (p.type_revised || p.type) + (p.author ? ' · ' + escapeHtml(p.author) : '') + (p.date ? ' · نُشرت في ' + formatDate(p.date) : '') + '</div>' +
     '</div>';
     wotdSection.querySelector('.wotd-card').addEventListener('click', function(){
       openReadingMode(p.id, [p]);
@@ -2373,7 +2373,7 @@
     if(hasActiveFilter){
       var descParts = [];
       if(state.author !== 'all') descParts.push('عن ' + state.author);
-      if(state.year !== 'all') descParts.push('في ' + state.year);
+      if(state.year !== 'all') descParts.push('في ' + toArDigits(state.year));
       if(state.category !== 'all') descParts.push('في قسم ' + state.category);
       if(state.type !== 'all') descParts.push('من نوع ' + state.type);
       if(state.query) descParts.push('عن «' + state.query + '»');
@@ -2386,7 +2386,7 @@
       // شارات الفلاتر النشطة القابلة للإلغاء الفردي
       var badges = [];
       if(state.query) badges.push({label: '«' + state.query + '»', clear: 'query'});
-      if(state.year !== 'all') badges.push({label: state.year, clear: 'year'});
+      if(state.year !== 'all') badges.push({label: toArDigits(state.year), clear: 'year'});
       if(state.type !== 'all') badges.push({label: state.type, clear: 'type'});
       if(state.category !== 'all') badges.push({label: state.category, clear: 'category'});
       if(state.author !== 'all') badges.push({label: state.author, clear: 'author'});

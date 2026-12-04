@@ -2256,8 +2256,14 @@
       if(n && names.indexOf(n) === -1) names.push(n);
     }
     if(names.length) return 'صورة: ' + names.join('، ');
-    if(!p.text || !String(p.text).trim()) return 'صورة من أرشيف #كلمات_أعجبتني';
-    return 'صورة مرفقة من أرشيف #كلمات_أعجبتني';
+    // الوصف العام يتفرّق بسنة المادة حتى لا تتكرر الجملة نفسها على مئات الصور
+    var yr = '';
+    if(p.date){
+      var y = String(p.date).slice(0, 4);
+      if(/^\d{4}$/.test(y)) yr = ' · ' + y.replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+    }
+    if(!p.text || !String(p.text).trim()) return 'صورة من أرشيف #كلمات_أعجبتني' + yr;
+    return 'صورة مرفقة من أرشيف #كلمات_أعجبتني' + yr;
   }
 
   // يبني وسم <img> أو <video> حسب امتداد الملف — كل ملفات الوسائط داخل مجلد media/ مسطّح بلا مجلدات فرعية

@@ -2015,11 +2015,12 @@
     lightboxImg.style.cursor = lbScale > 1 ? 'grab' : 'zoom-in';
   }
   function lbReset(){ lbScale = 1; lbX = 0; lbY = 0; lbApply(); }
-  function openLightbox(src){
+  function openLightbox(src, alt){
     if(!src) return;
     lbSuppressClick = false; // جلسة جديدة: لا راية إخماد ضغطة موروثة من سحب/قرص سابق
     lbSavedScrollY = window.scrollY || window.pageYOffset || 0;
     lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
     lbReset();
     lightbox.classList.add('show');
     document.body.style.overflow = 'hidden';
@@ -2067,7 +2068,7 @@
   });
   document.getElementById('modalMedia').addEventListener('click', function(e){
     var img = e.target.closest('img');
-    if(img) openLightbox(img.getAttribute('src'));
+    if(img) openLightbox(img.getAttribute('src'), img.getAttribute('alt'));
   });
   // سحب بمؤشر واحد أثناء التكبير + قرص بمؤشرين للتكبير/التصغير
   var lbPointers = {};
@@ -2242,20 +2243,37 @@
   var TYPE_CLASS = {'شعر':'tag-poetry','نثر':'tag-prose','صورة':'tag-image'};
   var MOTIF_CLASS = {'شعر':'motif-شعر','نثر':'motif-نثر','صورة':'motif-صورة'};
 
+  // نص بديل للصور يُبنى من تاجات المادة (النقطة ٦ من مراجعة انستنكت):
+  // التاجات الوصفية بعد استبعاد هاشتاج الأرشيف نفسه، بحد أقصى ٣، وإلا وصف عام.
+  function mediaAlt(p){
+    if(!p) return 'صورة من أرشيف #كلمات_أعجبتني';
+    var names = [];
+    var tags = p.tags || [];
+    for(var i = 0; i < tags.length && names.length < 3; i++){
+      var t = tags[i];
+      if(!t || t === '#كلمات_أعجبتني') continue;
+      var n = String(t).replace(/^#/, '').replace(/_/g, ' ').trim();
+      if(n && names.indexOf(n) === -1) names.push(n);
+    }
+    if(names.length) return 'صورة: ' + names.join('، ');
+    if(!p.text || !String(p.text).trim()) return 'صورة من أرشيف #كلمات_أعجبتني';
+    return 'صورة مرفقة من أرشيف #كلمات_أعجبتني';
+  }
+
   // يبني وسم <img> أو <video> حسب امتداد الملف — كل ملفات الوسائط داخل مجلد media/ مسطّح بلا مجلدات فرعية
   var VIDEO_EXTS = ['mp4','mov','webm','m4v'];
-  function mediaHtml(mediaName){
+  function mediaHtml(mediaName, p){
     if(!mediaName) return '';
     var ext = (mediaName.split('.').pop() || '').toLowerCase();
     var src = 'media/' + mediaName;
     if(VIDEO_EXTS.indexOf(ext) !== -1){
       return '<video controls preload="none" playsinline src="'+src+'"></video>';
     }
-    return '<img loading="lazy" src="'+src+'" alt="">';
+    return '<img loading="lazy" src="'+src+'" alt="'+escapeHtml(mediaAlt(p))+'">';
   }
 
   function cardHtml(p, q, opts){
-    var cardMedia = p.media ? '<div class="card-media">' + mediaHtml(p.media) + '</div>' : '';
+    var cardMedia = p.media ? '<div class="card-media">' + mediaHtml(p.media, p) + '</div>' : '';
     // في عرض «أُضيف حديثًا» نُسمّي التاريخين صراحة كي لا يختلط تاريخ النشر
     // الأصلي (date) بتاريخ الإضافة للأرشيف (added)
     var pubLabel = (opts && opts.recent) ? '<span class="date-label">نُشرت في </span>' : '';
@@ -2610,7 +2628,7 @@
   // والأزرار) — قائمة القراءة تختلف حسب الحاوية التي وقع فيها الضغط
   function cardAreaClickHandler(e){
     var mediaImg = e.target.closest('.card-media img');
-    if(mediaImg){ openLightbox(mediaImg.getAttribute('src')); return; }
+    if(mediaImg){ openLightbox(mediaImg.getAttribute('src'), mediaImg.getAttribute('alt')); return; }
     var copyBtn = e.target.closest('[data-copy]');
     var cardBtn = e.target.closest('[data-card]');
     var favBtn = e.target.closest('[data-fav]');
@@ -2749,7 +2767,7 @@
     var effCategory = p.category_revised || p.category;
     modalLabel.textContent = effType + (effCategory && effCategory !== 'عام' ? ' · ' + effCategory : '');
     if(p.media){
-      modalMedia.innerHTML = mediaHtml(p.media);
+      modalMedia.innerHTML = mediaHtml(p.media, p);
       modalMedia.style.display = '';
     } else {
       modalMedia.innerHTML = '';

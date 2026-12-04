@@ -2627,7 +2627,7 @@
       var id1 = parseInt(copyBtn.getAttribute('data-copy'), 10);
       var post1 = ALL.find(function(p){ return p.id === id1; });
       if(!post1) return;
-      var text = post1.text + '\n\n' + COPYRIGHT_TEXT;
+      var text = post1.text + '\n\n' + COPYRIGHT_TEXT + '\n' + itemShareURL(post1.id);
       var done = function(){
         copyBtn.classList.add('copied');
         var orig = copyBtn.innerHTML;

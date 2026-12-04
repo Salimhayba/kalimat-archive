@@ -1152,7 +1152,7 @@
     var parts = iso.split('-').map(Number);
     var h = gregorianToHijri(parts[0], parts[1], parts[2]);
     if(h.month < 1 || h.month > 12) return '';
-    return h.day + ' ' + HIJRI_MONTHS[h.month-1] + ' ' + h.year + 'هـ';
+    return toArDigits(h.day + ' ' + HIJRI_MONTHS[h.month-1] + ' ' + h.year + 'هـ');
   }
 
   // ================= Data load + merge =================

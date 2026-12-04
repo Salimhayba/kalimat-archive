@@ -91,6 +91,7 @@
   body.dark .loading-screen{ background: var(--parchment); }
   .loading-mark{ font-size: 2.2rem; color: var(--brass); animation: loadingPulse 1.4s ease-in-out infinite; }
   .loading-text{ font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); text-align:center; padding: 0 24px; line-height:1.8; }
+  .loading-progress{ font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); text-align:center; min-height: 1.4em; }
   @keyframes loadingPulse{ 0%,100%{ opacity:0.35; transform:scale(0.92); } 50%{ opacity:1; transform:scale(1.08); } }
   @media (prefers-reduced-motion: reduce){
     .loading-mark{ animation: none; }
@@ -882,6 +883,7 @@
 <div class="loading-screen" id="loadingScreen">
   <div class="loading-mark">✦</div>
   <div class="loading-text">جاري تحميل الأرشيف…</div>
+  <div class="loading-progress" id="loadingProgress"></div>
 </div>
 
 <footer class="app-footer">
@@ -899,10 +901,18 @@
     var metaResp = await fetch('meta.json');
     if(!metaResp.ok) throw new Error('meta.json fetch failed: ' + metaResp.status);
     var meta = await metaResp.json();
+    // سطر تقدّم بسيط (النقطة ٧): كم سنة اكتمل تحميلها من إجمالي السنوات
+    var totalYears = meta.years.length;
+    var doneYears = 0;
+    var lpEl = document.getElementById('loadingProgress');
     var yearResults = await Promise.all(meta.years.map(function(y){
       return fetch(y + '.json').then(function(r){
         if(!r.ok) throw new Error(y + '.json fetch failed: ' + r.status);
         return r.json();
+      }).then(function(data){
+        doneYears++;
+        if(lpEl) lpEl.textContent = 'حمّلنا ' + doneYears.toLocaleString('ar') + ' من ' + totalYears.toLocaleString('ar') + ' سنة';
+        return data;
       });
     }));
     var allPosts = [];

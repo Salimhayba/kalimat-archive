@@ -1257,7 +1257,7 @@
 
   function updateFooter(){
     var lineEl = document.querySelector('.app-footer .footer-line');
-    if(lineEl) lineEl.textContent = 'أرشيف أوفلاين · ' + TOTAL.toLocaleString('ar') + ' نص · © سالم عبدالواحد' +
+    if(lineEl) lineEl.textContent = 'أرشيف أوفلاين · ' + TOTAL.toLocaleString('ar') + ' مادة · © سالم عبدالواحد' +
       (ARCHIVE_LAST_UPDATE ? ' · آخر تحديث: ' + formatDate(ARCHIVE_LAST_UPDATE) : '');
   }
   updateFooter();
@@ -2366,7 +2366,7 @@
       if(state.favOnly) descParts.push('من المفضلة');
       if(state.onThisDay) descParts.push('في مثل هذا اليوم');
       var descSuffix = descParts.length ? (' ' + descParts.join(' · ')) : '';
-      statsFiltered.textContent = arabicNounCount(currentFiltered.length, 'نص', 'نصّان', 'نصوص') + descSuffix;
+      statsFiltered.textContent = arabicNounCount(currentFiltered.length, 'مادة', 'مادتان', 'مواد') + descSuffix;
       shareFilterBtn.style.display = 'inline-flex';
 
       // شارات الفلاتر النشطة القابلة للإلغاء الفردي
@@ -2391,7 +2391,7 @@
       filtersCount.textContent = (0).toLocaleString('ar');
       filtersToggle.classList.remove('has-active');
     }
-    statsText.textContent = TOTAL.toLocaleString('ar') + ' نص منذ ٢٠١٢';
+    statsText.textContent = TOTAL.toLocaleString('ar') + ' مادة منذ ٢٠١٢';
 
     if(currentFiltered.length === 0){
       feedEl.innerHTML = '<div class="empty-state">لا توجد نتائج مطابقة</div>';

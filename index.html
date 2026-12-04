@@ -911,7 +911,7 @@
         return r.json();
       }).then(function(data){
         doneYears++;
-        if(lpEl) lpEl.textContent = 'حمّلنا ' + doneYears.toLocaleString('ar') + ' من ' + totalYears.toLocaleString('ar') + ' سنة';
+        if(lpEl) lpEl.textContent = 'حمّلنا ' + doneYears.toLocaleString('ar-EG') + ' من ' + totalYears.toLocaleString('ar-EG') + ' سنة';
         return data;
       });
     }));
@@ -922,7 +922,7 @@
     window.ARCHIVE_TYPE_COUNTS = meta.typeCounts;
     window.ARCHIVE_CATEGORY_COUNTS = meta.categoryCounts;
     window.ARCHIVE_TOTAL = meta.total;
-    var fl = document.getElementById('footerLine'); if(fl) fl.textContent = 'أرشيف أوفلاين · ' + meta.total.toLocaleString('ar') + ' مادة · © سالم عبدالواحد';
+    var fl = document.getElementById('footerLine'); if(fl) fl.textContent = 'أرشيف أوفلاين · ' + meta.total.toLocaleString('ar-EG') + ' مادة · © سالم عبدالواحد';
     window.ARCHIVE_LAST_UPDATE = meta.lastUpdate || null;
     window.ARCHIVE_LAST_UPDATE_COUNT = meta.lastUpdateCount || 0;
   }
@@ -1198,7 +1198,7 @@
     // تذكير دوري: القرارات محفوظة على هذا الجهاز فقط حتى تُصدَّر فعليًا داخل data.js
     var savedCount = Object.keys(categoryReviews).length;
     if(savedCount > 0 && savedCount % 20 === 0){
-      showToast('راجعت ' + savedCount.toLocaleString('ar') + ' مادة — لا تنسَ تصدير نسخة محدثة بين فترة وأخرى حتى لا تفقد التقدّم');
+      showToast('راجعت ' + savedCount.toLocaleString('ar-EG') + ' مادة — لا تنسَ تصدير نسخة محدثة بين فترة وأخرى حتى لا تفقد التقدّم');
     }
   }
 
@@ -1257,7 +1257,7 @@
 
   function updateFooter(){
     var lineEl = document.querySelector('.app-footer .footer-line');
-    if(lineEl) lineEl.textContent = 'أرشيف أوفلاين · ' + TOTAL.toLocaleString('ar') + ' مادة · © سالم عبدالواحد' +
+    if(lineEl) lineEl.textContent = 'أرشيف أوفلاين · ' + TOTAL.toLocaleString('ar-EG') + ' مادة · © سالم عبدالواحد' +
       (ARCHIVE_LAST_UPDATE ? ' · آخر تحديث: ' + formatDate(ARCHIVE_LAST_UPDATE) : '');
   }
   updateFooter();
@@ -1365,7 +1365,7 @@
   // meta.json (تختفي الشارة وحدها لو العدد صفر/غائب)، وحالته النشطة تُزامَن مع #recentBtn
   function recentChipHtml(){
     var open = (typeof recentPanel !== 'undefined' && recentPanel && recentPanel.style.display && recentPanel.style.display !== 'none');
-    var badge = ARCHIVE_LAST_UPDATE_COUNT ? '<span class="recent-badge">'+ARCHIVE_LAST_UPDATE_COUNT.toLocaleString('ar')+'</span>' : '';
+    var badge = ARCHIVE_LAST_UPDATE_COUNT ? '<span class="recent-badge">'+ARCHIVE_LAST_UPDATE_COUNT.toLocaleString('ar-EG')+'</span>' : '';
     return '<div class="type-tab recent-chip'+(open?' active':'')+'" data-recent="1" role="button" aria-label="أُضيف حديثًا">أُضيف حديثًا'+badge+'</div>';
   }
   function setRecentChipActive(on){
@@ -1382,7 +1382,7 @@
     ];
     typeTabs.innerHTML = defs.map(function(d){
       var isActive = state.favOnly ? d.key==='fav' : (state.type===d.key);
-      return '<div class="type-tab'+(isActive?' active':'')+'" data-type="'+d.key+'">'+d.label+'<span class="n">'+d.n.toLocaleString('ar')+'</span></div>';
+      return '<div class="type-tab'+(isActive?' active':'')+'" data-type="'+d.key+'">'+d.label+'<span class="n">'+d.n.toLocaleString('ar-EG')+'</span></div>';
     }).join('') + recentChipHtml();
     if(typeTabs.dataset.bound) return;
     typeTabs.dataset.bound = '1';
@@ -1418,13 +1418,13 @@
   }
   function refreshFavTabCount(){
     var favTab = typeTabs.querySelector('[data-type="fav"] .n');
-    if(favTab) favTab.textContent = Object.keys(favorites).length.toLocaleString('ar');
+    if(favTab) favTab.textContent = Object.keys(favorites).length.toLocaleString('ar-EG');
   }
 
   function buildCatRail(){
     var html = '<div class="cat-chip'+(state.category==='all'?' active':'')+'" data-cat="all">كل الأقسام</div>';
     Object.keys(CATEGORY_COUNTS).forEach(function(c){
-      html += '<div class="cat-chip'+(state.category===c?' active':'')+'" data-cat="'+escapeHtml(c)+'">'+escapeHtml(c)+' · '+CATEGORY_COUNTS[c].toLocaleString('ar')+'</div>';
+      html += '<div class="cat-chip'+(state.category===c?' active':'')+'" data-cat="'+escapeHtml(c)+'">'+escapeHtml(c)+' · '+CATEGORY_COUNTS[c].toLocaleString('ar-EG')+'</div>';
     });
     catRail.innerHTML = html;
     if(catRail.dataset.bound) return;
@@ -1442,9 +1442,9 @@
 
   function buildYearRail(){
     var years = Object.keys(YEAR_COUNTS).sort(function(a,b){ return b-a; });
-    var html = '<div class="year-chip'+(state.year==='all'?' active':'')+'" data-year="all">الكل · ' + TOTAL.toLocaleString('ar') + '</div>';
+    var html = '<div class="year-chip'+(state.year==='all'?' active':'')+'" data-year="all">الكل · ' + TOTAL.toLocaleString('ar-EG') + '</div>';
     years.forEach(function(y){
-      html += '<div class="year-chip'+(state.year===y?' active':'')+'" data-year="'+y+'">'+ y +' · ' + YEAR_COUNTS[y].toLocaleString('ar') + '</div>';
+      html += '<div class="year-chip'+(state.year===y?' active':'')+'" data-year="'+y+'">'+ y +' · ' + YEAR_COUNTS[y].toLocaleString('ar-EG') + '</div>';
     });
     yearRail.innerHTML = html;
     if(yearRail.dataset.bound) return;
@@ -1493,7 +1493,7 @@
       return ia - ib;
     });
     var html = '<div class="authors-search"><input type="search" id="authorSearchInput" placeholder="ابحث باسم المؤلف…" aria-label="ابحث باسم المؤلف" autocomplete="off"></div>';
-    html += '<div class="author-row'+(state.author==='all'?' active':'')+'" data-author="all"><span class="author-name">جميع المواد</span><span class="c">'+TOTAL.toLocaleString('ar')+'</span></div>';
+    html += '<div class="author-row'+(state.author==='all'?' active':'')+'" data-author="all"><span class="author-name">جميع المواد</span><span class="c">'+TOTAL.toLocaleString('ar-EG')+'</span></div>';
     letters.forEach(function(letter){
       var groupNames = groups[letter].slice().sort(function(a, b){
         var ka = authorGroupKey(a), kb = authorGroupKey(b);
@@ -1501,7 +1501,7 @@
       });
       html += '<div class="author-group" data-letter="'+escapeHtml(letter)+'"><div class="author-letter">'+escapeHtml(letter)+'</div>';
       groupNames.forEach(function(n){
-        html += '<div class="author-row'+(state.author===n?' active':'')+'" data-author="'+escapeHtml(n)+'" data-norm="'+escapeHtml(normalizeQuery(n))+'"><span class="author-name">'+escapeHtml(n)+'</span><span class="c">'+AUTHOR_COUNTS[n].toLocaleString('ar')+'</span></div>';
+        html += '<div class="author-row'+(state.author===n?' active':'')+'" data-author="'+escapeHtml(n)+'" data-norm="'+escapeHtml(normalizeQuery(n))+'"><span class="author-name">'+escapeHtml(n)+'</span><span class="c">'+AUTHOR_COUNTS[n].toLocaleString('ar-EG')+'</span></div>';
       });
       html += '</div>';
     });
@@ -1549,7 +1549,7 @@
 
   function buildDupToggle(){
     if(!DUP_HIDDEN_COUNT){ dupToggle.style.display = 'none'; return; }
-    dupToggle.textContent = 'بدون تكرار (' + DUP_HIDDEN_COUNT.toLocaleString('ar') + ')';
+    dupToggle.textContent = 'بدون تكرار (' + DUP_HIDDEN_COUNT.toLocaleString('ar-EG') + ')';
     dupToggle.classList.toggle('active', state.hideDup);
     dupToggle.addEventListener('click', function(){
       state.hideDup = !state.hideDup;
@@ -1583,16 +1583,16 @@
       var poetry = d.type['شعر']||0, prose = d.type['نثر']||0, image = d.type['صورة']||0;
       var topCat = Object.keys(d.cat).sort(function(a,b){ return d.cat[b]-d.cat[a]; })[0];
       html += '<div class="timeline-card" data-year="'+y+'">' +
-        '<span class="timeline-year">'+y+'</span><span class="timeline-count">'+d.count.toLocaleString('ar')+' مادة</span>' +
+        '<span class="timeline-year">'+y+'</span><span class="timeline-count">'+d.count.toLocaleString('ar-EG')+' مادة</span>' +
         '<div class="timeline-bar">' +
           (poetry ? '<span class="b-poetry" style="width:'+(poetry/d.count*100)+'%"></span>' : '') +
           (prose ? '<span class="b-prose" style="width:'+(prose/d.count*100)+'%"></span>' : '') +
           (image ? '<span class="b-image" style="width:'+(image/d.count*100)+'%"></span>' : '') +
         '</div>' +
         '<div class="timeline-meta">' +
-          '<span>شعر '+poetry.toLocaleString('ar')+'</span>' +
-          '<span>نثر '+prose.toLocaleString('ar')+'</span>' +
-          (image ? '<span>صور '+image.toLocaleString('ar')+'</span>' : '') +
+          '<span>شعر '+poetry.toLocaleString('ar-EG')+'</span>' +
+          '<span>نثر '+prose.toLocaleString('ar-EG')+'</span>' +
+          (image ? '<span>صور '+image.toLocaleString('ar-EG')+'</span>' : '') +
           (topCat ? '<span>أبرز موضوع: '+escapeHtml(topCat)+'</span>' : '') +
         '</div></div>';
     });
@@ -1689,7 +1689,7 @@
     }).join('');
     reviewPanel.innerHTML =
       '<button class="timeline-back" id="reviewBackBtn">← رجوع إلى الأرشيف</button>' +
-      '<div class="review-progress">مراجعة عامة — ' + (reviewIndex+1).toLocaleString('ar') + ' من ' + reviewQueue.length.toLocaleString('ar') + '</div>' +
+      '<div class="review-progress">مراجعة عامة — ' + (reviewIndex+1).toLocaleString('ar-EG') + ' من ' + reviewQueue.length.toLocaleString('ar-EG') + '</div>' +
       '<div class="review-card">' +
         '<div class="review-current-cat">القسم الحالي: ' + p.category + ' · النوع الحالي: ' + p.type + ' · ' + (p.date||'') + (p.author ? ' · ' + escapeHtml(p.author) : '') + '</div>' +
         '<div class="review-text">' + escapeHtml(p.text) + '</div>' +
@@ -1753,25 +1753,25 @@
     var maxYearCount = Math.max.apply(null, yearsList.map(function(y){ return YEAR_COUNTS[y]; }));
 
     var html = '<button class="timeline-back" id="statsBackBtn">← رجوع إلى الأرشيف</button>';
-    html += '<div class="stats-hero"><div class="n">' + TOTAL.toLocaleString('ar') + '</div><div class="l">مادة محفوظة منذ ٢٠١٢</div></div>';
+    html += '<div class="stats-hero"><div class="n">' + TOTAL.toLocaleString('ar-EG') + '</div><div class="l">مادة محفوظة منذ ٢٠١٢</div></div>';
 
     html += '<div class="stats-grid">';
     ['شعر','نثر','صورة'].forEach(function(t){
-      html += '<div class="stats-card" data-stat-type="'+t+'"><div class="n">'+(TYPE_COUNTS[t]||0).toLocaleString('ar')+'</div><div class="l">'+t+'</div></div>';
+      html += '<div class="stats-card" data-stat-type="'+t+'"><div class="n">'+(TYPE_COUNTS[t]||0).toLocaleString('ar-EG')+'</div><div class="l">'+t+'</div></div>';
     });
     var authorTotal = Object.keys(AUTHOR_COUNTS).length;
-    html += '<div class="stats-card" data-stat-info="1"><div class="n">'+authorTotal.toLocaleString('ar')+'</div><div class="l">مؤلف موثَّق</div></div>';
+    html += '<div class="stats-card" data-stat-info="1"><div class="n">'+authorTotal.toLocaleString('ar-EG')+'</div><div class="l">مؤلف موثَّق</div></div>';
     html += '</div>';
 
     html += '<div class="stats-section-title">أعلى ١٠ مؤلفين</div><div class="stats-list">';
     authorsList.forEach(function(name){
-      html += '<div class="stats-row" data-stat-author="'+escapeHtml(name)+'"><span>'+escapeHtml(name)+'</span><span class="c">'+AUTHOR_COUNTS[name].toLocaleString('ar')+'</span></div>';
+      html += '<div class="stats-row" data-stat-author="'+escapeHtml(name)+'"><span>'+escapeHtml(name)+'</span><span class="c">'+AUTHOR_COUNTS[name].toLocaleString('ar-EG')+'</span></div>';
     });
     html += '</div>';
 
     html += '<div class="stats-section-title">الأقسام</div><div class="stats-list">';
     Object.keys(CATEGORY_COUNTS).forEach(function(cat){
-      html += '<div class="stats-row" data-stat-cat="'+escapeHtml(cat)+'"><span>'+escapeHtml(cat)+'</span><span class="c">'+CATEGORY_COUNTS[cat].toLocaleString('ar')+'</span></div>';
+      html += '<div class="stats-row" data-stat-cat="'+escapeHtml(cat)+'"><span>'+escapeHtml(cat)+'</span><span class="c">'+CATEGORY_COUNTS[cat].toLocaleString('ar-EG')+'</span></div>';
     });
     html += '</div>';
 
@@ -1782,7 +1782,7 @@
       html += '<div class="stats-bar-row" data-stat-year="'+y+'" style="cursor:pointer;">' +
         '<span class="y">'+y+'</span>' +
         '<span class="stats-bar-track"><span class="stats-bar-fill" style="width:'+pct+'%"></span></span>' +
-        '<span class="v">'+cnt.toLocaleString('ar')+'</span></div>';
+        '<span class="v">'+cnt.toLocaleString('ar-EG')+'</span></div>';
     });
     html += '</div>';
 
@@ -1846,7 +1846,7 @@
       '<p>وبنيته ببساطة، كصفحة واحدة خفيفة، بلا أطر عمل خارجية، لتظل الكلمات قريبة منك حتى بلا إنترنت بعد زيارتك الأولى، ويمكنك إضافته كاختصار على هاتفك أو حاسوبك؛ لأن ما يستحق أن يُحفظ، يستحق أن يبقى في متناولك.</p>' +
       '<p>ولعلّك تجد بين هذه الكلمات ما أعجبك أنت أيضًا.</p>' +
       '</div>' +
-      (ARCHIVE_LAST_UPDATE ? '<div class="about-updated">آخر تحديث: ' + formatDate(ARCHIVE_LAST_UPDATE) + (ARCHIVE_LAST_UPDATE_COUNT ? ' · أُضيفت فيه ' + ARCHIVE_LAST_UPDATE_COUNT.toLocaleString('ar') + ' مادة جديدة' : '') + '</div>' : '') +
+      (ARCHIVE_LAST_UPDATE ? '<div class="about-updated">آخر تحديث: ' + formatDate(ARCHIVE_LAST_UPDATE) + (ARCHIVE_LAST_UPDATE_COUNT ? ' · أُضيفت فيه ' + ARCHIVE_LAST_UPDATE_COUNT.toLocaleString('ar-EG') + ' مادة جديدة' : '') + '</div>' : '') +
       '<div class="about-btn-row"><button class="timeline-back" id="aboutStartBtn">ابدأ التصفح ←</button></div>';
     aboutPanel.innerHTML = html;
     if(!aboutPanel.dataset.bound){
@@ -1927,8 +1927,8 @@
     var latest = latestAddedDate();
     // العدد المعروض هو دائمًا طول القائمة الفعلية في الوضع الحالي (لا رقم من meta)
     var countLine = recentMode === 'all'
-      ? recentList.length.toLocaleString('ar') + ' مادة أُضيفت إلى الأرشيف'
-      : recentList.length.toLocaleString('ar') + ' مادة جديدة';
+      ? recentList.length.toLocaleString('ar-EG') + ' مادة أُضيفت إلى الأرشيف'
+      : recentList.length.toLocaleString('ar-EG') + ' مادة جديدة';
     var html = '<button class="timeline-back" id="recentBackBtn">← رجوع إلى الأرشيف</button>';
     html += '<div class="recent-head">' +
       '<div class="recent-count">' + countLine + '</div>' +
@@ -1968,14 +1968,14 @@
       // recentLastGroup يبقى محفوظًا عبر الصفحات فلا يتكرر عنوان المجموعة الواحدة
       if(recentMode === 'all' && p.added !== recentLastGroup){
         recentLastGroup = p.added;
-        html += '<div class="recent-group-head">أُضيفت في ' + formatDate(p.added) + ' <span class="g-count">· ' + (recentGroupCounts[p.added] || 0).toLocaleString('ar') + ' مادة</span></div>';
+        html += '<div class="recent-group-head">أُضيفت في ' + formatDate(p.added) + ' <span class="g-count">· ' + (recentGroupCounts[p.added] || 0).toLocaleString('ar-EG') + ' مادة</span></div>';
       }
       html += cardHtml(p, '', {recent:true});
     });
     feedBox.insertAdjacentHTML('beforeend', html);
     recentShown += slice.length;
     if(moreBtn){
-      moreBtn.textContent = 'عرض المزيد — عرض ' + recentShown.toLocaleString('ar') + ' من ' + recentList.length.toLocaleString('ar');
+      moreBtn.textContent = 'عرض المزيد — عرض ' + recentShown.toLocaleString('ar-EG') + ' من ' + recentList.length.toLocaleString('ar-EG');
       moreBtn.style.display = recentShown < recentList.length ? 'block' : 'none';
     }
   }
@@ -2131,7 +2131,7 @@
     if(!count){ onThisDayBanner.style.display = 'none'; return; }
     onThisDayBanner.style.display = 'block';
     onThisDayBanner.innerHTML = '<div class="otd-banner'+(state.onThisDay ? ' active' : '')+'" id="otdBtn">' +
-      '<span>🗓️ في مثل هذا اليوم عبر السنوات: ' + count.toLocaleString('ar') + ' مادة</span>' +
+      '<span>🗓️ في مثل هذا اليوم عبر السنوات: ' + count.toLocaleString('ar-EG') + ' مادة</span>' +
       '<span id="otdArrow">'+(state.onThisDay ? '✕' : '‹')+'</span></div>';
     onThisDayBanner.querySelector('#otdBtn').addEventListener('click', function(){
       state.onThisDay = !state.onThisDay;
@@ -2174,7 +2174,7 @@
     if(!cats.length){ homeCategories.style.display = 'none'; return; }
     var html = '<div class="home-cat-grid">';
     cats.forEach(function(c){
-      html += '<div class="home-cat-tile" data-cat="'+escapeHtml(c)+'"><div class="n">'+escapeHtml(c)+'</div><div class="c">'+CATEGORY_COUNTS[c].toLocaleString('ar')+' مادة</div></div>';
+      html += '<div class="home-cat-tile" data-cat="'+escapeHtml(c)+'"><div class="n">'+escapeHtml(c)+'</div><div class="c">'+CATEGORY_COUNTS[c].toLocaleString('ar-EG')+' مادة</div></div>';
     });
     html += '</div>';
     homeCategories.innerHTML = html;
@@ -2247,7 +2247,8 @@
     if(!iso) return '';
     var parts = iso.split('-');
     var months = ['','يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-    return parts[2] + ' ' + months[parseInt(parts[1],10)] + ' ' + parts[0];
+    var out = parseInt(parts[2], 10) + ' ' + months[parseInt(parts[1],10)] + ' ' + parts[0];
+    return out.replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; });
   }
 
   var TYPE_CLASS = {'شعر':'tag-poetry','نثر':'tag-prose','صورة':'tag-image'};
@@ -2352,8 +2353,8 @@
       if(n === 0) return 'لا ' + plural;
       if(n === 1) return singular + ' واحد';
       if(n === 2) return dual;
-      if(n >= 3 && n <= 10) return n.toLocaleString('ar') + ' ' + plural;
-      return n.toLocaleString('ar') + ' ' + singular + 'ًا';
+      if(n >= 3 && n <= 10) return n.toLocaleString('ar-EG') + ' ' + plural;
+      return n.toLocaleString('ar-EG') + ' ' + singular + 'ًا';
     }
     var hasActiveFilter = state.query || state.year !== 'all' || state.type !== 'all' || state.category !== 'all' || state.author !== 'all' || state.favOnly || state.hideDup || state.onThisDay;
     if(hasActiveFilter){
@@ -2382,16 +2383,16 @@
         return '<span class="active-filter-badge" data-clear="'+b.clear+'">'+escapeHtml(b.label)+'<span class="x">×</span></span>';
       }).join('');
       var fcount = badges.filter(function(b){ return b.clear !== 'query'; }).length;
-      filtersCount.textContent = fcount.toLocaleString('ar');
+      filtersCount.textContent = fcount.toLocaleString('ar-EG');
       filtersToggle.classList.toggle('has-active', fcount > 0);
     } else {
       statsFiltered.textContent = '';
       shareFilterBtn.style.display = 'none';
       activeFilters.innerHTML = '';
-      filtersCount.textContent = (0).toLocaleString('ar');
+      filtersCount.textContent = (0).toLocaleString('ar-EG');
       filtersToggle.classList.remove('has-active');
     }
-    statsText.textContent = TOTAL.toLocaleString('ar') + ' مادة منذ ٢٠١٢';
+    statsText.textContent = TOTAL.toLocaleString('ar-EG') + ' مادة منذ ٢٠١٢';
 
     if(currentFiltered.length === 0){
       feedEl.innerHTML = '<div class="empty-state">لا توجد نتائج مطابقة</div>';
@@ -2405,7 +2406,7 @@
     feedEl.insertAdjacentHTML('beforeend', html);
     state.page++;
     var shownCount = Math.min(state.page * state.pageSize, currentFiltered.length);
-    loadMoreBtn.textContent = 'تحميل المزيد — عرض ' + shownCount.toLocaleString('ar') + ' من ' + currentFiltered.length.toLocaleString('ar');
+    loadMoreBtn.textContent = 'تحميل المزيد — عرض ' + shownCount.toLocaleString('ar-EG') + ' من ' + currentFiltered.length.toLocaleString('ar-EG');
     loadMoreBtn.style.display = (state.page * state.pageSize < currentFiltered.length) ? 'block' : 'none';
   }
 
@@ -3053,7 +3054,7 @@
       typeTabs.dataset.bound = ''; catRail.dataset.bound=''; yearRail.dataset.bound=''; authorRail.dataset.bound='';
       buildTypeTabs(); buildCatRail(); buildYearRail(); buildAuthorRail(); buildDupToggle(); buildOnThisDayBanner(); buildHomeCategories();
       render(true);
-      showToast('تم إضافة ' + uniqueNew.length.toLocaleString('ar') + ' منشور جديد إلى الأرشيف');
+      showToast('تم إضافة ' + uniqueNew.length.toLocaleString('ar-EG') + ' منشور جديد إلى الأرشيف');
     });
   });
 
@@ -3113,8 +3114,8 @@
       if(!data || !Array.isArray(data.favorites) || !Array.isArray(data.ratings) || !Array.isArray(data.category_reviews)){
         showToast('صيغة الملف غير متعرَّف عليها'); return;
       }
-      var msg = 'هيتم دمج ' + data.favorites.length.toLocaleString('ar') + ' مفضّلة و' +
-        data.ratings.length.toLocaleString('ar') + ' تقييم و' + data.category_reviews.length.toLocaleString('ar') +
+      var msg = 'هيتم دمج ' + data.favorites.length.toLocaleString('ar-EG') + ' مفضّلة و' +
+        data.ratings.length.toLocaleString('ar-EG') + ' تقييم و' + data.category_reviews.length.toLocaleString('ar-EG') +
         ' مراجعة تصنيف مع بياناتك الحالية على هذا الجهاز. متابعة؟';
       if(!window.confirm(msg)) return;
 
@@ -3224,7 +3225,7 @@
         var startIdx = (state.page - 1) * state.pageSize;
         feedEl.innerHTML = currentFiltered.slice(startIdx, startIdx + state.pageSize).map(function(p){ return cardHtml(p, ''); }).join('');
         var shownCount2 = Math.min(state.page * state.pageSize, currentFiltered.length);
-        loadMoreBtn.textContent = 'تحميل المزيد — عرض ' + shownCount2.toLocaleString('ar') + ' من ' + currentFiltered.length.toLocaleString('ar');
+        loadMoreBtn.textContent = 'تحميل المزيد — عرض ' + shownCount2.toLocaleString('ar-EG') + ' من ' + currentFiltered.length.toLocaleString('ar-EG');
         loadMoreBtn.style.display = (state.page * state.pageSize < currentFiltered.length) ? 'block' : 'none';
         var el = document.getElementById('post-'+id);
         if(el){

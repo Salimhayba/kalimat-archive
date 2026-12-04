@@ -1,6 +1,6 @@
 // كلمات أعجبتني — Service Worker
 // نسخة الكاش: غيّر الرقم ده كل ما تحدّث index.html أو أي ملف بيانات (year.json) عشان يوصل التحديث للمستخدمين
-const CACHE_VERSION = 'kalimat-archive-v47';
+const CACHE_VERSION = 'kalimat-archive-v48';
 const CORE_ASSETS = [
   './',
   './index.html',

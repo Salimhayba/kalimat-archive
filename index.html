@@ -383,6 +383,20 @@
   }
   .wotd-text{ font-family: var(--serif); font-size: 1.15rem; line-height: 1.95; color: var(--ink); white-space: pre-line; }
   .wotd-meta{ font-family: var(--sans); font-size: 0.7rem; color: var(--ink-soft); margin-top: 10px; }
+  .best100-card{
+    display:flex; align-items:center; gap:12px; margin: 0 4px 16px; text-decoration:none;
+    background: linear-gradient(135deg, #1d4a36, #123324); color:#f1e7cf;
+    border: 1px solid #a3793f; border-radius: 6px 18px 6px 18px; padding: 12px 16px;
+    box-shadow: var(--card-shadow);
+  }
+  .best100-ico{ font-size: 1.3rem; color:#d9b36a; line-height:1; }
+  .best100-main{ flex:1; display:flex; flex-direction:column; gap:2px; }
+  .best100-title{ font-family: var(--serif); font-weight:700; font-size: 1.05rem; color:#e9cf8f; }
+  .best100-sub{ font-family: var(--sans); font-size: 0.72rem; color:#d8cdb2; }
+  .best100-badge{
+    font-family: var(--sans); font-size: 0.68rem; font-weight:700; color:#123324;
+    background:#d9b36a; border-radius: 999px; padding: 4px 10px; white-space:nowrap;
+  }
   .home-categories{ margin: 0 4px 16px; }
   .home-cat-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .home-cat-tile{
@@ -816,6 +830,14 @@
   <div class="stats-panel" id="aboutPanel" style="display:none;"></div>
   <div class="recent-panel" id="recentPanel" style="display:none;"></div>
   <div class="wotd-section" id="wotdSection" style="display:none;"></div>
+  <a class="best100-card" id="best100Card" href="best-100-2026.pdf" style="display:none;">
+    <span class="best100-ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg></span>
+    <span class="best100-main">
+      <span class="best100-title">أفضل ١٠٠ كلمة في ٢٠٢٦</span>
+      <span class="best100-sub">مختارات العام في ملف واحد</span>
+    </span>
+    <span class="best100-badge">PDF · ١.١ ميجا</span>
+  </a>
   <div class="home-categories" id="homeCategories" style="display:none;"></div>
   <div class="on-this-day" id="onThisDayBanner" style="display:none;"></div>
   <div class="feed" id="feed"></div>
@@ -1629,6 +1651,7 @@
     loadMoreBtn.style.display = 'none';
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
+    if(best100Card) best100Card.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     timelineBtn.classList.add('active');
   }
@@ -1719,6 +1742,7 @@
     loadMoreBtn.style.display = 'none';
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
+    if(best100Card) best100Card.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     reviewBtn.classList.add('active');
   }
@@ -1817,6 +1841,7 @@
     loadMoreBtn.style.display = 'none';
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
+    if(best100Card) best100Card.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     statsBtn.classList.add('active');
   }
@@ -1874,6 +1899,7 @@
     loadMoreBtn.style.display = 'none';
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
+    if(best100Card) best100Card.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     aboutBtn.classList.add('active');
   }
@@ -1993,6 +2019,7 @@
     loadMoreBtn.style.display = 'none';
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
+    if(best100Card) best100Card.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     timelineBtn.classList.remove('active');
     reviewBtn.classList.remove('active');
@@ -2128,6 +2155,7 @@
   var onThisDayBanner = document.getElementById('onThisDayBanner');
   var wotdSection = document.getElementById('wotdSection');
   var homeCategories = document.getElementById('homeCategories');
+  var best100Card = document.getElementById('best100Card');
   function buildOnThisDayBanner(){
     var count = ALL.filter(function(p){ return p.date && p.date.slice(5,10) === TODAY_MD; }).length;
     if(!count){ onThisDayBanner.style.display = 'none'; return; }
@@ -2360,6 +2388,7 @@
     var isHomeState = !state.query && state.year==='all' && state.type==='all' && state.category==='all' && state.author==='all' && !state.favOnly && !state.hideDup && !state.onThisDay;
     if(wotdSection) wotdSection.style.display = isHomeState ? 'block' : 'none';
     if(homeCategories) homeCategories.style.display = isHomeState ? 'block' : 'none';
+    if(best100Card) best100Card.style.display = isHomeState ? 'flex' : 'none';
     // صياغة أوضح لنتائج البحث/الفلاتر بدل "نتائج: X" المجرّدة
     function arabicNounCount(n, singular, dual, plural, oneWord, accForm){
       n = Math.abs(n);

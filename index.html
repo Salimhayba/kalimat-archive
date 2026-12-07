@@ -383,6 +383,8 @@
   }
   .wotd-text{ font-family: var(--serif); font-size: 1.15rem; line-height: 1.95; color: var(--ink); white-space: pre-line; }
   .wotd-meta{ font-family: var(--sans); font-size: 0.7rem; color: var(--ink-soft); margin-top: 10px; }
+  .wotd-follow{ font-family: var(--sans); font-size: 0.78rem; text-align: center; margin-top: 10px; }
+  .wotd-follow a{ color: var(--brass-deep); font-weight: 700; text-decoration: none; }
   .best100-card{
     display:flex; align-items:center; gap:12px; margin: 0 4px 16px; text-decoration:none;
     background: linear-gradient(135deg, #1d4a36, #123324); color:#f1e7cf;
@@ -2192,7 +2194,8 @@
       '<div class="wotd-label">✦ كلمة اليوم</div>' +
       '<div class="wotd-text">' + escapeHtml(p.text) + '</div>' +
       '<div class="wotd-meta">' + (p.type_revised || p.type) + (p.author ? ' · ' + escapeHtml(p.author) : '') + (p.date ? ' · نُشرت في ' + formatDate(p.date) : '') + '</div>' +
-    '</div>';
+    '</div>' +
+    '<div class="wotd-follow"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">تابع كلمة اليوم على واتساب</a></div>';
     wotdSection.querySelector('.wotd-card').addEventListener('click', function(){
       openReadingMode(p.id, [p]);
     });

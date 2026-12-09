@@ -3252,8 +3252,9 @@
   // نلتقط الـ hash الأصلي لحظة تحميل السكربت، قبل أي render — لأن render(reset) بتستبدل
   // الرابط برابط حالة الفلاتر (من غير hash)، فلو قرينا location.hash بعدها هيكون ضاع
   var INITIAL_HASH = location.hash;
+  var INITIAL_SEARCH = location.search;
   function handleHashDeepLink(){
-    var m = (INITIAL_HASH || location.hash).match(/id=(\d+)/) || location.search.match(/[?&]id=(\d+)/);
+    var m = (INITIAL_HASH || location.hash).match(/id=(\d+)/) || (INITIAL_SEARCH || location.search).match(/[?&]id=(\d+)/);
     if(!m) return;
     var id = parseInt(m[1], 10);
     // محاولات متكررة قصيرة: البيانات قد تكتمل بعد بدء التشغيل، وتخطيط الصفحة يتحرك مع تحميل الصور،

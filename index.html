@@ -919,6 +919,8 @@
 <script>
 (async function(){
   "use strict";
+  var INITIAL_HASH = location.hash;
+  var INITIAL_SEARCH = location.search;
   // ================= تحميل البيانات (مقسّمة حسب السنة) =================
   // كل سنة في ملف JSON منفصل (بجانب index.html مباشرة) بدل ملف data.js واحد ضخم — يسمح بتحميل متوازٍ أسرع،
   // وبكاش HTTP لكل سنة على حدة (تعديل سنة واحدة مستقبلًا لا يُبطل كاش باقي السنوات).
@@ -3251,8 +3253,6 @@
   // ================= Deep link (#id=xxx) =================
   // نلتقط الـ hash الأصلي لحظة تحميل السكربت، قبل أي render — لأن render(reset) بتستبدل
   // الرابط برابط حالة الفلاتر (من غير hash)، فلو قرينا location.hash بعدها هيكون ضاع
-  var INITIAL_HASH = location.hash;
-  var INITIAL_SEARCH = location.search;
   function handleHashDeepLink(){
     var m = (INITIAL_HASH || location.hash).match(/id=(\d+)/) || (INITIAL_SEARCH || location.search).match(/[?&]id=(\d+)/);
     if(!m) return;

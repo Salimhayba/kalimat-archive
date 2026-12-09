@@ -2374,7 +2374,7 @@
             '<button class="btn-mini" data-storycard="'+p.id+'" aria-label="كارت بمقاس ستوري"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 17h.01"/></svg>ستوري</button>' +
           '</div>' +
         '</div>' +
-        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(itemShareURL(p.id)) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
+        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
         '<div class="card-watermark">' + COPYRIGHT_TEXT + '</div>' +
       '</div>'
     );
@@ -3253,7 +3253,7 @@
   // الرابط برابط حالة الفلاتر (من غير hash)، فلو قرينا location.hash بعدها هيكون ضاع
   var INITIAL_HASH = location.hash;
   function handleHashDeepLink(){
-    var m = (INITIAL_HASH || location.hash).match(/id=(\d+)/);
+    var m = (INITIAL_HASH || location.hash).match(/id=(\d+)/) || location.search.match(/[?&]id=(\d+)/);
     if(!m) return;
     var id = parseInt(m[1], 10);
     // محاولات متكررة قصيرة: البيانات قد تكتمل بعد بدء التشغيل، وتخطيط الصفحة يتحرك مع تحميل الصور،

@@ -1200,6 +1200,7 @@
     p._norm = nm.norm; p._map = nm.map;
     // فهرس بحث إضافي للوسوم (بدون خرائط مواضع — يُستخدم للفلترة فقط، لا للتظليل)
     p._normTags = normalizeQuery((p.tags||[]).map(function(t){ return t.replace(/^#/,'').replace(/_/g,' '); }).join(' '));
+    p._normAuthor = normalizeQuery(p.author || '');
   });
 
   // ================= مراجعة التصنيف: تحميل القرارات المحفوظة محليًا وتطبيقها =================
@@ -2244,7 +2245,9 @@
     var text = post.text;
     if(!q) return escapeHtml(text);
     var nq = normalizeQuery(q);
-    var spans = findAllSpans(post._norm, post._map, nq);
+    var spans = [];
+    nq.split(/\s+/).filter(Boolean).forEach(function(w){ spans = spans.concat(findAllSpans(post._norm, post._map, w)); });
+    spans.sort(function(a,b){ return a[0]-b[0]; });
     if(!spans.length) return escapeHtml(text);
     var out = '', last = 0;
     spans.forEach(function(sp){
@@ -2272,7 +2275,11 @@
       // "أقدم/أحدث" له معنى هنا. القرار ده متعمَّد (راجع duplicate_type في تقرير التكرار)، مش نقص بيانات.
       if(state.hideDup && p.duplicate_of) return false;
       if(state.onThisDay && (!p.date || p.date.slice(5,10) !== TODAY_MD)) return false;
-      if(nq && p._norm.indexOf(nq) === -1 && (!p._normTags || p._normTags.indexOf(nq) === -1)) return false;
+      if(nq){
+        var hay = p._norm + ' ' + (p._normTags || '') + ' ' + (p._normAuthor || '');
+        var words = nq.split(/\s+/).filter(Boolean);
+        for(var wi=0; wi<words.length; wi++){ if(hay.indexOf(words[wi]) === -1) return false; }
+      }
       return true;
     });
   }
@@ -2376,7 +2383,7 @@
             '<button class="btn-mini" data-storycard="'+p.id+'" aria-label="كارت بمقاس ستوري"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 17h.01"/></svg>ستوري</button>' +
           '</div>' +
         '</div>' +
-        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=60&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
+        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=61&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
         '<div class="card-watermark">' + COPYRIGHT_TEXT + '</div>' +
       '</div>'
     );
@@ -3095,6 +3102,7 @@
         var nm = buildNormMap(p.text || '');
         p._norm = nm.norm; p._map = nm.map;
         p._normTags = normalizeQuery((p.tags||[]).map(function(t){ return t.replace(/^#/,'').replace(/_/g,' '); }).join(' '));
+    p._normAuthor = normalizeQuery(p.author || '');
       });
       ALL = ALL.concat(uniqueNew);
       SORTED = ALL.slice().sort(function(a,b){ return (b.ts||0) - (a.ts||0); });

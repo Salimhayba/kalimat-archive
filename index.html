@@ -2241,13 +2241,14 @@
       if(p.author) links += '<a href="#" data-luck-author="'+escapeHtml(p.author)+'">نفس المؤلف</a>';
       if(cat && cat !== 'عام') links += '<a href="#" data-luck-cat="'+escapeHtml(cat)+'">نفس القسم</a>';
       links += '<a href="#" data-luck-copy="'+p.id+'">نسخ</a>';
-      links += '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=64&id='+p.id) + '" target="_blank" rel="noopener">شارك</a>';
+      links += '<a href="#" data-luck-share="'+p.id+'">شارك</a>';
       document.getElementById('luckResult').innerHTML = '<div class="luck-card">' +
         '<div class="luck-label">ما كُتب لك اليوم</div>' +
         '<div class="luck-text">' + escapeHtml(p.text) + '</div>' +
         '<div class="luck-meta">' + escapeHtml(p.type_revised || p.type || '') + (p.author ? ' · ' + escapeHtml(p.author) : '') + (cat ? ' · ' + escapeHtml(cat) : '') + '</div>' +
         '<div class="luck-links">' + links + '</div></div>';
       luckSection.querySelectorAll('[data-luck-author]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); state.author = a.getAttribute('data-luck-author'); state.page = 0; render(true); window.scrollTo({top:0, behavior:'smooth'}); }); });
+      luckSection.querySelectorAll('[data-luck-share]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var url = new URL('.',location.href).href + '?v=65&id=' + p.id; var txt = p.text + (p.author ? '\n(' + p.author + ')' : '') + '\n\nمن أرشيف #كلمات_أعجبتني:\n' + url; if(navigator.share){ navigator.share({text: txt, url: url}).catch(function(){}); } else { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '&quote=' + encodeURIComponent(txt), '_blank', 'noopener'); } }); });
       luckSection.querySelectorAll('[data-luck-copy]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var txt = p.text + (p.author ? '\n(' + p.author + ')' : ''); if(navigator.clipboard) navigator.clipboard.writeText(txt); a.textContent = 'اتنسخ ✓'; setTimeout(function(){ a.textContent = 'نسخ'; }, 1500); }); });
       luckSection.querySelectorAll('[data-luck-cat]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); state.category = a.getAttribute('data-luck-cat'); state.page = 0; render(true); window.scrollTo({top:0, behavior:'smooth'}); }); });
     });
@@ -2431,7 +2432,7 @@
             '<button class="btn-mini" data-storycard="'+p.id+'" aria-label="كارت بمقاس ستوري"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 17h.01"/></svg>ستوري</button>' +
           '</div>' +
         '</div>' +
-        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=64&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
+        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=65&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
         '<div class="card-watermark">' + COPYRIGHT_TEXT + '</div>' +
       '</div>'
     );

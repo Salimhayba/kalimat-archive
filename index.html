@@ -372,6 +372,15 @@
   }
   .otd-banner.active{ background: var(--brass); color: var(--parchment); border-style:solid; }
   .wotd-section{ margin: 4px 4px 16px; }
+
+  .luck-btn{ display:flex; width:100%; align-items:center; justify-content:center; gap:8px; padding:14px; margin:0 0 14px; border:1px solid var(--glass-border); border-radius:6px 18px 6px 18px; background:var(--glass-bg); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+  .luck-card{ border:1px solid var(--glass-border); border-radius:6px 18px 6px 18px; padding:20px; margin:0 0 14px; background:var(--glass-bg); box-shadow:var(--card-shadow); animation:luckFlip .45s ease; }
+  @keyframes luckFlip{ from{ transform:rotateX(70deg); opacity:0; } to{ transform:rotateX(0); opacity:1; } }
+  .luck-label{ font-size:.85em; opacity:.75; margin-bottom:10px; }
+  .luck-text{ white-space:pre-wrap; line-height:1.9; }
+  .luck-meta{ margin-top:12px; font-size:.85em; opacity:.75; }
+  .luck-links{ display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; }
+  .luck-links a{ color:inherit; }
   .wotd-card{
     position: relative; border: 1px solid var(--glass-border); border-radius: 6px 18px 6px 18px;
     padding: 22px 20px 18px; background: var(--glass-bg); box-shadow: var(--card-shadow);
@@ -841,6 +850,7 @@
     </span>
     <span class="best100-badge">PDF · ١.١ ميجا</span>
   </a>
+  <div class="luck-section" id="luckSection" style="display:none;"></div>
   <div class="home-categories" id="homeCategories" style="display:none;"></div>
   <div class="on-this-day" id="onThisDayBanner" style="display:none;"></div>
   <div class="feed" id="feed"></div>
@@ -1658,6 +1668,7 @@
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
     if(best100Card) best100Card.style.display = 'none';
+    if(luckSection) luckSection.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     timelineBtn.classList.add('active');
   }
@@ -1749,6 +1760,7 @@
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
     if(best100Card) best100Card.style.display = 'none';
+    if(luckSection) luckSection.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     reviewBtn.classList.add('active');
   }
@@ -1848,6 +1860,7 @@
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
     if(best100Card) best100Card.style.display = 'none';
+    if(luckSection) luckSection.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     statsBtn.classList.add('active');
   }
@@ -1906,6 +1919,7 @@
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
     if(best100Card) best100Card.style.display = 'none';
+    if(luckSection) luckSection.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     aboutBtn.classList.add('active');
   }
@@ -2026,6 +2040,7 @@
     if(wotdSection) wotdSection.style.display = 'none';
     if(homeCategories) homeCategories.style.display = 'none';
     if(best100Card) best100Card.style.display = 'none';
+    if(luckSection) luckSection.style.display = 'none';
     onThisDayBanner.style.display = 'none';
     timelineBtn.classList.remove('active');
     reviewBtn.classList.remove('active');
@@ -2162,6 +2177,7 @@
   var wotdSection = document.getElementById('wotdSection');
   var homeCategories = document.getElementById('homeCategories');
   var best100Card = document.getElementById('best100Card');
+  var luckSection = document.getElementById('luckSection');
   function buildOnThisDayBanner(){
     var count = ALL.filter(function(p){ return p.date && p.date.slice(5,10) === TODAY_MD; }).length;
     if(!count){ onThisDayBanner.style.display = 'none'; return; }
@@ -2202,6 +2218,34 @@
     '<div class="wotd-follow"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">تابع كلمة اليوم على واتساب</a></div>';
     wotdSection.querySelector('.wotd-card').addEventListener('click', function(){
       openReadingMode(p.id, [p]);
+    });
+  }
+
+
+  // ================= افتح لي كلمة =================
+  var lastLuckId = null;
+  function buildLuck(){
+    if(!luckSection) return;
+    luckSection.innerHTML = '<button class="luck-btn" id="luckBtn">✦ افتح لي كلمة</button><div id="luckResult"></div>';
+    luckSection.querySelector('#luckBtn').addEventListener('click', function(){
+      var pool = ALL.filter(function(p){ return p.text && p.text.trim().length > 20 && !p.duplicate_of && (p.type_revised || p.type) !== 'صورة'; });
+      if(!pool.length) return;
+      var p;
+      do { p = pool[Math.floor(Math.random() * pool.length)]; } while(pool.length > 1 && p.id === lastLuckId);
+      lastLuckId = p.id;
+      try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path:'luck-open', title:'افتح لي كلمة', event:true}); }catch(e){}
+      var cat = p.category_revised || p.category;
+      var links = '';
+      if(p.author) links += '<a href="#" data-luck-author="'+escapeHtml(p.author)+'">نفس المؤلف</a>';
+      if(cat && cat !== 'عام') links += '<a href="#" data-luck-cat="'+escapeHtml(cat)+'">نفس القسم</a>';
+      links += '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=62&id='+p.id) + '" target="_blank" rel="noopener">شارك</a>';
+      document.getElementById('luckResult').innerHTML = '<div class="luck-card">' +
+        '<div class="luck-label">ما كُتب لك اليوم</div>' +
+        '<div class="luck-text">' + escapeHtml(p.text) + '</div>' +
+        '<div class="luck-meta">' + escapeHtml(p.type_revised || p.type || '') + (p.author ? ' · ' + escapeHtml(p.author) : '') + (cat ? ' · ' + escapeHtml(cat) : '') + '</div>' +
+        '<div class="luck-links">' + links + '</div></div>';
+      luckSection.querySelectorAll('[data-luck-author]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); state.author = a.getAttribute('data-luck-author'); state.page = 0; render(true); window.scrollTo({top:0, behavior:'smooth'}); }); });
+      luckSection.querySelectorAll('[data-luck-cat]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); state.category = a.getAttribute('data-luck-cat'); state.page = 0; render(true); window.scrollTo({top:0, behavior:'smooth'}); }); });
     });
   }
 
@@ -2383,7 +2427,7 @@
             '<button class="btn-mini" data-storycard="'+p.id+'" aria-label="كارت بمقاس ستوري"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 17h.01"/></svg>ستوري</button>' +
           '</div>' +
         '</div>' +
-        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=61&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
+        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=62&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
         '<div class="card-watermark">' + COPYRIGHT_TEXT + '</div>' +
       '</div>'
     );
@@ -2403,6 +2447,7 @@
     if(wotdSection) wotdSection.style.display = isHomeState ? 'block' : 'none';
     if(homeCategories) homeCategories.style.display = isHomeState ? 'block' : 'none';
     if(best100Card) best100Card.style.display = isHomeState ? 'flex' : 'none';
+    if(luckSection) luckSection.style.display = isHomeState ? 'block' : 'none';
     // صياغة أوضح لنتائج البحث/الفلاتر بدل "نتائج: X" المجرّدة
     function arabicNounCount(n, singular, dual, plural, oneWord, accForm){
       n = Math.abs(n);
@@ -3308,6 +3353,7 @@
   buildDupToggle();
   buildOnThisDayBanner();
   buildWordOfDay();
+  buildLuck();
   buildHomeCategories();
   render(true);
   handleHashDeepLink();

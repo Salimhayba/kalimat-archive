@@ -373,7 +373,9 @@
   .otd-banner.active{ background: var(--brass); color: var(--parchment); border-style:solid; }
   .wotd-section{ margin: 4px 4px 16px; }
 
-  .luck-btn{ display:flex; width:100%; align-items:center; justify-content:center; gap:8px; padding:14px; margin:0 0 14px; border:1px solid var(--glass-border); border-radius:6px 18px 6px 18px; background:var(--glass-bg); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+  .luck-btn{ display:flex; width:100%; align-items:center; justify-content:center; gap:10px; padding:18px 14px; margin:0 0 14px; border:1px solid #a3793f; border-radius:6px 18px 6px 18px; background:linear-gradient(135deg,#6d1f2c,#4a1420); color:#f5e6c8; font:inherit; font-size:1.15em; font-weight:800; letter-spacing:.5px; cursor:pointer; box-shadow:0 6px 18px rgba(74,20,32,.35); animation:luckPulse 2.6s ease-in-out infinite; }
+  .luck-btn:active{ transform:scale(.985); }
+  @keyframes luckPulse{ 0%,100%{ box-shadow:0 6px 18px rgba(74,20,32,.35); } 50%{ box-shadow:0 6px 26px rgba(163,121,63,.65); } }
   .luck-card{ border:1px solid var(--glass-border); border-radius:6px 18px 6px 18px; padding:20px; margin:0 0 14px; background:var(--glass-bg); box-shadow:var(--card-shadow); animation:luckFlip .45s ease; }
   @keyframes luckFlip{ from{ transform:rotateX(70deg); opacity:0; } to{ transform:rotateX(0); opacity:1; } }
   .luck-label{ font-size:.85em; opacity:.75; margin-bottom:10px; }
@@ -2239,7 +2241,7 @@
       if(p.author) links += '<a href="#" data-luck-author="'+escapeHtml(p.author)+'">نفس المؤلف</a>';
       if(cat && cat !== 'عام') links += '<a href="#" data-luck-cat="'+escapeHtml(cat)+'">نفس القسم</a>';
       links += '<a href="#" data-luck-copy="'+p.id+'">نسخ</a>';
-      links += '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=63&id='+p.id) + '" target="_blank" rel="noopener">شارك</a>';
+      links += '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=64&id='+p.id) + '" target="_blank" rel="noopener">شارك</a>';
       document.getElementById('luckResult').innerHTML = '<div class="luck-card">' +
         '<div class="luck-label">ما كُتب لك اليوم</div>' +
         '<div class="luck-text">' + escapeHtml(p.text) + '</div>' +
@@ -2429,7 +2431,7 @@
             '<button class="btn-mini" data-storycard="'+p.id+'" aria-label="كارت بمقاس ستوري"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 17h.01"/></svg>ستوري</button>' +
           '</div>' +
         '</div>' +
-        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=63&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
+        '<div class="card-links"><a href="https://whatsapp.com/channel/0029Vb9cKXKDDmFcFKgKcW3t" target="_blank" rel="noopener">اشترك في قناة الواتساب</a><a href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(new URL('.',location.href).href+'?v=64&id='+p.id) + '" target="_blank" rel="noopener">شير على فيسبوك</a></div>' +
         '<div class="card-watermark">' + COPYRIGHT_TEXT + '</div>' +
       '</div>'
     );
